@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProductionGPT | Carbon Black Handbook</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="claude:search" content="A technical field guide for carbon black professionals in a calm, handbook-like dark design. Readers search the guide with suggestions, follow a four-stage map of ten chapters, use a block flow diagram of the furnace black process, inspect 3D models of a furnace reactor and rotary dryer, read test methods, a cause-and-effect matrix, an ASTM grade chart, troubleshooting entries, calculators, industry news, a glossary and references.">
+<meta name="claude:search" content="A technical field guide for carbon black professionals in a calm, handbook-like dark design. Readers search the guide with suggestions, follow a four-stage map of ten chapters, use a block flow diagram of the furnace black process, inspect 3D models of a furnace reactor and rotary dryer, read test methods, a cause-and-effect matrix, an ASTM grade chart, troubleshooting entries, a shift toolkit of nine calculators, industry news, a glossary and references.">
 <meta name="description" content="ProductionGPT by Faiz M., a carbon black handbook: the furnace black process, equipment in 3D, ASTM test methods, grades, troubleshooting, calculators and industry news, with references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,20 +250,45 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 #tnone{padding:18px 20px;margin:0}
 @media(max-width:700px){.ti summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ti .area{grid-column:1/-1}.ti .body{grid-template-columns:1fr;padding-left:20px}}
 
-/* 7 calculators */
-.calcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.calc{padding:24px;display:flex;flex-direction:column}
-.calc h3{font-size:19px;margin-bottom:6px}
-.calc p.mute{font-size:14px;min-height:3em}
-.calc label{display:grid;gap:6px;font-size:13.5px;color:var(--ink2);margin-bottom:12px}
-.calc input{width:100%;border-radius:10px;min-height:46px;font-variant-numeric:tabular-nums}
-.outs{margin-top:auto;padding-top:8px;display:grid;gap:8px}
-.out{border-top:1px solid var(--line2);padding-top:12px}
-.out b{display:block;font:500 30px "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.out:first-child b{color:var(--flame)}
-.out span{font-size:13px;color:var(--mute)}
-.calc .small{margin:12px 0 0}
-@media(max-width:1000px){.calcs{grid-template-columns:1fr}}
+/* 7 shift toolkit */
+.tk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.tk-list{display:grid;gap:4px;position:sticky;top:96px}
+.tk-tab{display:grid;gap:2px;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer;font-family:inherit;color:var(--ink2);transition:background .15s,border-color .15s}
+.tk-tab b{font-weight:500;font-size:15px;color:var(--ink)}
+.tk-tab span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.tk-tab:hover{background:var(--bg2)}
+.tk-tab[aria-pressed=true]{background:var(--panel);border-color:var(--line2);box-shadow:inset 3px 0 0 var(--flame)}
+.tk-panel{padding:clamp(20px,2.6vw,30px)}
+.tk-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+.tk-head h3{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.tk-head p{margin:0;color:var(--mute);font-size:14.5px}
+.tk-act{display:flex;gap:6px}
+.tk-act .chip{min-height:34px;font-size:13px}
+.tk-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start}
+.tk-in{display:grid;gap:12px}
+.tk-in label{display:grid;gap:6px;font-size:13.5px;color:var(--ink2)}
+.tk-field{position:relative;display:block}
+.tk-field input{width:100%;min-height:46px;border-radius:10px;padding-right:118px;font-variant-numeric:tabular-nums;font-size:15.5px}
+.tk-field em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--mute);pointer-events:none;max-width:104px;text-align:right;line-height:1.2}
+.tk-in select{min-height:46px;border-radius:10px;width:100%}
+.tk-out{display:grid;gap:10px;position:sticky;top:96px}
+.tk-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.tk-r span{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.tk-r b{font:500 26px "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tk-r em{align-self:end;font-style:normal;font-size:12.5px;color:var(--mute);padding-bottom:4px;text-align:right}
+.tk-r.main{border-color:rgba(255,122,47,.45);background:linear-gradient(180deg,rgba(255,122,47,.08),rgba(255,122,47,.02))}
+.tk-r.main b{color:var(--flame);font-size:32px}
+.tk-note{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.tk-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tk-cats .chip{min-height:34px;font-size:13px}
+.tk-conv{display:grid;gap:0}
+.tk-cin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:16px}
+.tk-cin .tk-field input{padding-right:14px}
+.tk-cout{position:static;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tk-cout .tk-r b{font-size:22px}
+.tk-cout .tk-r.main b{font-size:22px}
+@media(max-width:900px){.tk{grid-template-columns:1fr}.tk-list{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}.tk-tab{flex:none;padding:8px 14px;border-color:var(--line2);border-radius:999px}.tk-tab span{display:none}.tk-tab b{font-size:14px;white-space:nowrap}.tk-tab[aria-pressed=true]{box-shadow:none;border-color:var(--flame)}}
+@media(max-width:700px){.tk-body{grid-template-columns:1fr}.tk-out{position:static}.tk-cin{grid-template-columns:1fr}}
 
 /* 8 news */
 .news{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
@@ -356,7 +381,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
         <li><a href="#grades"><i>5</i><b>ASTM grades</b><span>Iodine and OAN by grade</span></a></li></ul></div>
       <div class="stage"><h3>Solve problems</h3><ul>
         <li><a href="#trouble"><i>6</i><b>Troubleshooting</b><span>Symptoms, causes, first checks</span></a></li>
-        <li><a href="#calc"><i>7</i><b>Calculators</b><span>Yield, savings and BMCI</span></a></li></ul></div>
+        <li><a href="#calc"><i>7</i><b>Shift toolkit</b><span>Nine calculators for daily use</span></a></li></ul></div>
       <div class="stage"><h3>Stay current</h3><ul>
         <li><a href="#news"><i>8</i><b>Industry update</b><span>Recent news that matters</span></a></li>
         <li><a href="#glossary"><i>9</i><b>Glossary</b><span>Terms in plain words</span></a></li>
@@ -378,7 +403,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
       <p>Measure the product</p>
       <ol><li><a href="#tests"><i>3</i>Test methods</a></li><li><a href="#effects"><i>4</i>Cause and effect</a></li><li><a href="#grades"><i>5</i>ASTM grades</a></li></ol>
       <p>Solve problems</p>
-      <ol><li><a href="#trouble"><i>6</i>Troubleshooting</a></li><li><a href="#calc"><i>7</i>Calculators</a></li></ol>
+      <ol><li><a href="#trouble"><i>6</i>Troubleshooting</a></li><li><a href="#calc"><i>7</i>Shift toolkit</a></li></ol>
       <p>Stay current</p>
       <ol><li><a href="#news"><i>8</i>Industry update</a></li><li><a href="#glossary"><i>9</i>Glossary</a></li><li><a href="#refs"><i>10</i>References</a></li></ol>
     </nav>
@@ -443,37 +468,10 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 </section>
 
 <section id="calc">
-  <div class="sh"><span class="no">07</span><h2>Calculators</h2><button class="anc" type="button" data-id="calc" aria-label="Copy link to Calculators">#</button><p class="grp">Solve problems</p></div>
-  <p class="lede">Quick numbers for shift and monthly reviews. Everything is worked out in your browser and nothing is stored.</p>
-  <div class="calcs">
-    <div class="calc panel">
-      <h3>Yield and oil usage</h3>
-      <p class="mute">Over the same period, on a dry basis.</p>
-      <label>Feedstock fed, kg/h<input type="number" id="c_oil" value="4200" min="0" inputmode="decimal"></label>
-      <label>Carbon black made, kg/h<input type="number" id="c_cb" value="2350" min="0" inputmode="decimal"></label>
-      <div class="outs" aria-live="polite"><div class="out"><b id="o_y">–</b><span>Yield on feedstock</span></div>
-      <div class="out"><b id="o_s">–</b><span>Tonnes of feedstock per tonne of black</span></div></div>
-    </div>
-    <div class="calc panel">
-      <h3>Value of a yield gain</h3>
-      <p class="mute">Feedstock saved by making the same output at a higher yield.</p>
-      <label>Current yield, %<input type="number" id="c_y" value="56" min="1" max="99" inputmode="decimal"></label>
-      <label>Yield gain, points<input type="number" id="c_g" value="1" min="0" step="0.1" inputmode="decimal"></label>
-      <label>Feedstock price per tonne<input type="number" id="c_p" value="45000" min="0" inputmode="decimal"></label>
-      <label>Annual output, tonnes<input type="number" id="c_t" value="100000" min="0" inputmode="decimal"></label>
-      <div class="outs" aria-live="polite"><div class="out"><b id="o_yr">–</b><span>Saving per year</span></div>
-      <div class="out"><b id="o_pt">–</b><span>Saving per tonne of black</span></div></div>
-    </div>
-    <div class="calc panel">
-      <h3>Feedstock BMCI</h3>
-      <p class="mute">Bureau of Mines Correlation Index from boiling point and specific gravity.<sup class="ref"><a href="#ref18">18</a></sup></p>
-      <label>Mean average boiling point, °C<input type="number" id="c_bp" value="420" inputmode="decimal"></label>
-      <label>Specific gravity at 60/60 °F<input type="number" id="c_sg" value="1.08" step="0.001" inputmode="decimal"></label>
-      <div class="outs" aria-live="polite"><div class="out"><b id="o_b">–</b><span>BMCI</span></div></div>
-      <p class="small mute">BMCI = 48,640 / K + 473.7 × SG − 456.8, with K the boiling point in kelvin.</p>
-    </div>
-  </div>
-  <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>The default inputs are illustrative examples, not plant data.</p>
+  <div class="sh"><span class="no">07</span><h2>Shift toolkit</h2><button class="anc" type="button" data-id="calc" aria-label="Copy link to Shift toolkit">#</button><p class="grp">Solve problems</p></div>
+  <p class="lede">Nine quick tools for the control room and the monthly review. Everything is worked out in your browser, and your last inputs are remembered on this device only.</p>
+  <div class="tk" id="toolkit"></div>
+  <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Results are engineering estimates for quick checks. Default inputs are illustrative examples, not plant data. Confirm critical numbers with your own heat and mass balances.</p>
 </section>
 
 <section id="news">
@@ -513,6 +511,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 </footer>
 
 <script src="guide.js"></script>
+<script src="toolkit.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
