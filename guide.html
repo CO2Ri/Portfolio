@@ -171,6 +171,10 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 .vtip b{color:var(--ink);font-weight:500}
 .vtip span{width:3px;height:3px;border-radius:50%;background:var(--mute)}
 .vtip.gone{opacity:0}
+.vzoom{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:2}
+.vzoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(14,15,17,.85);color:var(--ink);font:500 22px/1 "Sora",sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.vzoom button:hover{background:var(--panel2);border-color:var(--ink2)}
+.vzoom button:active{background:var(--flame);color:var(--flame-ink);border-color:var(--flame)}
 @media(max-width:480px){.vtip{font-size:11.5px;padding:6px 11px;gap:6px}}
 .pins{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);font:600 13px "Sora",sans-serif;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -332,7 +336,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
         <div class="results" id="results" aria-live="polite"></div>
         <div class="sugg" id="sugg"><span>Try</span><button type="button">High dryer amps</button><button type="button">OAN low</button><button type="button">Black smoke</button><button type="button">N330</button><button type="button">BMCI</button></div>
       </div>
-      <div class="meta"><span>By <b>Mohd Faiz</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>27</b> sources</span></div>
+      <div class="meta"><span>By <b>Faiz M.</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>27</b> sources</span></div>
     </div>
     <figure class="plate"><img src="holo-reactor.jpg" alt="3D model of a furnace black reactor, shown as a wireframe" width="1200" height="760"><figcaption><span>Furnace reactor, 3D model</span><span>Illustrative</span></figcaption></figure>
   </div>
@@ -488,7 +492,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 <section id="refs">
   <div class="sh"><span class="no">10</span><h2>References</h2><button class="anc" type="button" data-id="refs" aria-label="Copy link to References">#</button><p class="grp">Stay current</p></div>
   <ol class="refs" id="refList"></ol>
-  <div class="review panel"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z" fill="none" stroke="#a9bccb" stroke-width="1.6" stroke-linejoin="round"/><g fill="#c9cdd2"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle cx="25" cy="11.6" r="1.7" fill="#ff7a2f"/></svg><div><b>About this guide.</b> Written and reviewed by Mohd Faiz, chemical engineer and carbon black plant manager. It is general guidance for learning and does not replace your plant's procedures, design documents or the current editions of the standards cited. Spotted an error? <a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Send a correction on LinkedIn</a>.</div></div>
+  <div class="review panel"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z" fill="none" stroke="#a9bccb" stroke-width="1.6" stroke-linejoin="round"/><g fill="#c9cdd2"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle cx="25" cy="11.6" r="1.7" fill="#ff7a2f"/></svg><div><b>About this guide.</b> Written and reviewed by Faiz M., chemical engineer and carbon black plant manager. It is general guidance for learning and does not replace your plant's procedures, design documents or the current editions of the standards cited. Spotted an error? <a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Send a correction on LinkedIn</a>.</div></div>
 </section>
 
   </main>
@@ -500,7 +504,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 <footer class="ftr">
   <div class="wrap">
     <div class="cols">
-      <div><h4>Mohd Faiz</h4><p>Chemical engineer and carbon black plant manager, Kochi, India.</p></div>
+      <div><h4>Faiz M.</h4><p>Chemical Engineer and Carbon Black Production Specialist</p></div>
       <div><h4>Site</h4><ul><li><a href="index.html">Profile</a></li><li><a href="guide.html">ProductionGPT</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
       <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     </div>
