@@ -40,7 +40,7 @@
           <p class="hello">Hello, I'm</p>
           <h1>Faiz M.</h1>
           <p class="title">Chemical Engineer and Carbon Black Manufacturing Specialist</p>
-          <div class="btns"><a class="btn primary" href="#contact">Contact info</a><a class="btn" href="guide.html">Field Guide</a><a class="btn icon" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.84-2.06 3.78-2.06C21.6 8.64 22 11.1 22 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg></a></div>
+          <div class="btns"><a class="btn" href="Faiz-M-Resume-2026.pdf" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Resume</a><span class="cwrap"><button class="btn primary" type="button" id="cBtn" aria-expanded="false" aria-controls="cPop">Contact info</button><span class="cpop" id="cPop" hidden><a class="btn primary" href="mailto:zaiffaiz044@gmail.com"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>Send me an email</a><small>zaiffaiz044@gmail.com</small></span></span><a class="btn" href="guide.html">Field Guide</a><a class="btn icon" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.84-2.06 3.78-2.06C21.6 8.64 22 11.1 22 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -242,6 +242,15 @@ body>section.hero,body>section.story{background:transparent}
 </section>
 
 <style>
+.bi{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cwrap{position:relative;display:inline-flex}
+.cpop{position:absolute;top:calc(100% + 10px);left:0;width:max-content;z-index:5;display:grid;gap:8px;justify-items:start;padding:14px;background:rgba(26,29,33,.97);border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.5);white-space:nowrap}
+.cpop[hidden]{display:none}
+.cpop small{color:var(--mute);font-size:13px;padding-left:4px}
+.contact .mail{margin-top:18px;font-size:15px}
+.contact .mail a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
+.contact .mail a:hover{color:var(--ink)}
+@media(max-width:700px){.cpop{left:auto;right:0}}
 .contact{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(169,188,203,.12),transparent 60%),var(--bg);border-top:1px solid var(--line)}
 .contact h2{max-width:18ch;margin:0 auto}
 .contact .lede{margin:20px auto 34px}
@@ -254,7 +263,8 @@ body>section.hero,body>section.story{background:transparent}
     <span class="kicker reveal">CONTACT</span>
     <h2 class="reveal">Let's talk <span class="hl">carbon black.</span></h2>
     <p class="lede reveal">Plant performance, process optimisation, commissioning and ramp-up, or comparing notes on a difficult grade. I'm based in Kochi, Kerala, and glad to hear from people across the industry.</p>
-    <div class="btns reveal"><a class="btn primary" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="guide.html">Read the Field Guide</a></div>
+    <div class="btns reveal"><a class="btn primary" href="mailto:zaiffaiz044@gmail.com">Send me an email</a><a class="btn" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="Faiz-M-Resume-2026.pdf" target="_blank" rel="noopener">Download resume</a></div>
+    <p class="mail reveal"><a href="mailto:zaiffaiz044@gmail.com">zaiffaiz044@gmail.com</a></p>
     <p class="quote reveal"><b>Victory belongs to the most tenacious.</b></p>
   </div>
 </section>
@@ -328,6 +338,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   e.target.querySelectorAll('.count').forEach(c=>{const to=+c.dataset.to;if(still){c.textContent=to;return}const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0)})}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+const cBtn=$('cBtn'),cPop=$('cPop');
+cBtn.addEventListener('click',e=>{e.stopPropagation();const o=cPop.hidden;cPop.hidden=!o;cBtn.setAttribute('aria-expanded',o);if(o)cPop.querySelector('a').focus()});
+document.addEventListener('click',e=>{if(!cPop.hidden&&!e.target.closest('.cwrap')){cPop.hidden=true;cBtn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cPop.hidden){cPop.hidden=true;cBtn.setAttribute('aria-expanded','false');cBtn.focus()}});
 const mb=$('menuBtn');mb.addEventListener('click',()=>{const o=$('nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');mb.setAttribute('aria-expanded',false)}});
 document.querySelectorAll('.yr').forEach(y=>y.textContent=new Date().getFullYear());
