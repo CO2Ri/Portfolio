@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProductionGPT | Carbon Black Handbook</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="claude:search" content="A technical field guide for carbon black professionals in a calm, handbook-like dark design. Readers search the guide with suggestions, follow a four-stage map of ten chapters, use a block flow diagram of the furnace black process, inspect 3D models of a furnace reactor and rotary dryer, read test methods, a cause-and-effect matrix, an ASTM grade chart, troubleshooting entries, a shift toolkit of nine calculators, industry news, a glossary and references.">
-<meta name="description" content="ProductionGPT by Faiz M., a carbon black handbook: the furnace black process, equipment in 3D, ASTM test methods, grades, troubleshooting, calculators and industry news, with references.">
+<meta name="claude:search" content="A technical field guide for carbon black professionals in a calm, handbook-like dark design. Readers search the guide with suggestions, follow a four-stage map of ten chapters, use a block flow diagram of the furnace black process, inspect 3D models of a furnace reactor and rotary dryer, read test methods, a cause-and-effect matrix, an ASTM grade chart, troubleshooting entries, a shift toolkit of nine calculators, a glossary and references.">
+<meta name="description" content="ProductionGPT by Faiz M., a carbon black handbook: the furnace black process, equipment in 3D, ASTM test methods, grades, troubleshooting, calculators, with references.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -290,17 +290,6 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 @media(max-width:900px){.tk{grid-template-columns:1fr}.tk-list{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}.tk-tab{flex:none;padding:8px 14px;border-color:var(--line2);border-radius:999px}.tk-tab span{display:none}.tk-tab b{font-size:14px;white-space:nowrap}.tk-tab[aria-pressed=true]{box-shadow:none;border-color:var(--flame)}}
 @media(max-width:700px){.tk-body{grid-template-columns:1fr}.tk-out{position:static}.tk-cin{grid-template-columns:1fr}}
 
-/* 8 news */
-.news{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
-.nw{display:grid;grid-template-columns:104px minmax(0,1fr) 150px;gap:20px;padding:18px 20px;border-bottom:1px solid var(--line)}
-.nw:last-child{border-bottom:0}
-.nw time{font-weight:500;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.nw a{font-weight:500;color:var(--ink);text-decoration:none}
-.nw a:hover{color:var(--flame)}
-.nw p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
-.nw .tag{font-size:13px;color:var(--mute);text-align:right}
-@media(max-width:700px){.nw{grid-template-columns:1fr;gap:4px}.nw .tag{text-align:left}}
-
 /* 9 glossary, 10 refs */
 #gq{width:min(420px,100%);border-radius:12px}
 .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:20px 0 0}
@@ -361,7 +350,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
         <div class="results" id="results" aria-live="polite"></div>
         <div class="sugg" id="sugg"><span>Try</span><button type="button">High dryer amps</button><button type="button">OAN low</button><button type="button">Black smoke</button><button type="button">N330</button><button type="button">BMCI</button></div>
       </div>
-      <div class="meta"><span>By <b>Faiz M.</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>27</b> sources</span></div>
+      <div class="meta"><span>By <b>Faiz M.</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>18</b> sources</span></div>
     </div>
     <figure class="plate"><img src="holo-reactor.jpg" alt="3D model of a furnace black reactor, shown as a wireframe" width="1200" height="760"><figcaption><span>Furnace reactor, 3D model</span><span>Illustrative</span></figcaption></figure>
   </div>
@@ -370,7 +359,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 <section class="map" aria-labelledby="mapH">
   <div class="wrap">
     <h2 id="mapH">How the guide is organised</h2>
-    <p>Ten chapters in four stages, from how the line works to what to do when it doesn't.</p>
+    <p>Nine chapters in four stages, from how the line works to what to do when it doesn't.</p>
     <div class="stages">
       <div class="stage"><h3>Learn the line</h3><ul>
         <li><a href="#process"><i>1</i><b>Process overview</b><span>Feedstock to bag, unit by unit</span></a></li>
@@ -382,10 +371,9 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
       <div class="stage"><h3>Solve problems</h3><ul>
         <li><a href="#trouble"><i>6</i><b>Troubleshooting</b><span>Symptoms, causes, first checks</span></a></li>
         <li><a href="#calc"><i>7</i><b>Shift toolkit</b><span>Nine calculators for daily use</span></a></li></ul></div>
-      <div class="stage"><h3>Stay current</h3><ul>
-        <li><a href="#news"><i>8</i><b>Industry update</b><span>Recent news that matters</span></a></li>
-        <li><a href="#glossary"><i>9</i><b>Glossary</b><span>Terms in plain words</span></a></li>
-        <li><a href="#refs"><i>10</i><b>References</b><span>Every source, numbered</span></a></li></ul></div>
+      <div class="stage"><h3>Look it up</h3><ul>
+        <li><a href="#glossary"><i>8</i><b>Glossary</b><span>Terms in plain words</span></a></li>
+        <li><a href="#refs"><i>9</i><b>References</b><span>Every source, numbered</span></a></li></ul></div>
     </div>
   </div>
 </section>
@@ -404,8 +392,8 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
       <ol><li><a href="#tests"><i>3</i>Test methods</a></li><li><a href="#effects"><i>4</i>Cause and effect</a></li><li><a href="#grades"><i>5</i>ASTM grades</a></li></ol>
       <p>Solve problems</p>
       <ol><li><a href="#trouble"><i>6</i>Troubleshooting</a></li><li><a href="#calc"><i>7</i>Shift toolkit</a></li></ol>
-      <p>Stay current</p>
-      <ol><li><a href="#news"><i>8</i>Industry update</a></li><li><a href="#glossary"><i>9</i>Glossary</a></li><li><a href="#refs"><i>10</i>References</a></li></ol>
+      <p>Look it up</p>
+      <ol><li><a href="#glossary"><i>8</i>Glossary</a></li><li><a href="#refs"><i>9</i>References</a></li></ol>
     </nav>
     <div class="tocfoot"><a href="#top">Back to top</a><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Suggest a correction</a></div>
   </aside>
@@ -474,21 +462,15 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
   <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Results are engineering estimates for quick checks. Default inputs are illustrative examples, not plant data. Confirm critical numbers with your own heat and mass balances.</p>
 </section>
 
-<section id="news">
-  <div class="sh"><span class="no">08</span><h2>Industry update</h2><button class="anc" type="button" data-id="news" aria-label="Copy link to Industry update">#</button><p class="grp">Stay current</p></div>
-  <p class="lede">Recent developments that matter for plant people, with links to the original reports. Reviewed December 2026.</p>
-  <div class="news" id="newsList"></div>
-</section>
-
 <section id="glossary">
-  <div class="sh"><span class="no">09</span><h2>Glossary</h2><button class="anc" type="button" data-id="glossary" aria-label="Copy link to Glossary">#</button><p class="grp">Stay current</p></div>
+  <div class="sh"><span class="no">08</span><h2>Glossary</h2><button class="anc" type="button" data-id="glossary" aria-label="Copy link to Glossary">#</button><p class="grp">Look it up</p></div>
   <p class="lede">The words you'll hear in the control room and the lab, explained plainly.</p>
   <input type="search" id="gq" placeholder="Filter terms" aria-label="Filter glossary">
   <dl class="gl" id="gl"></dl>
 </section>
 
 <section id="refs">
-  <div class="sh"><span class="no">10</span><h2>References</h2><button class="anc" type="button" data-id="refs" aria-label="Copy link to References">#</button><p class="grp">Stay current</p></div>
+  <div class="sh"><span class="no">09</span><h2>References</h2><button class="anc" type="button" data-id="refs" aria-label="Copy link to References">#</button><p class="grp">Look it up</p></div>
   <ol class="refs" id="refList"></ol>
   <div class="review panel"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z" fill="none" stroke="#a9bccb" stroke-width="1.6" stroke-linejoin="round"/><g fill="#c9cdd2"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle cx="25" cy="11.6" r="1.7" fill="#ff7a2f"/></svg><div><b>About this guide.</b> Written and reviewed by Faiz M., chemical engineer and carbon black plant manager. It is general guidance for learning and does not replace your plant's procedures, design documents or the current editions of the standards cited. Spotted an error? <a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Send a correction on LinkedIn</a>.</div></div>
 </section>
