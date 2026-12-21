@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohd Faiz – Carbon Black Plant Manager</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="claude:search" content="Personal website of a carbon black plant manager and chemical engineer, in a dark holographic industrial style. A glowing wireframe 3D carbon black plant fills the screen and the camera flies from feedstock tanks through the reactor, filter, pelletizer, dryer and silos as visitors scroll, with captions for each unit. Below are animated stats, his story with a portrait, an experience timeline, capabilities, hologram equipment images, a link to his Carbon Black Field Guide and contact details.">
+<meta name="description" content="Mohd Faiz – chemical engineer and carbon black plant manager at PCBL Chemical, Kochi. 7+ years across four carbon black plants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg class="mk" viewBox="0 0 36 36" aria-hidden="true"><path class="hx" d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z"/><g class="ag"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle class="em" cx="25" cy="11.6" r="1.7"/></svg><span class="tx"><b>Faiz M.</b><small>Making carbon black plants safer and more efficient</small></span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#line">The line</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="guide.html">Field Guide</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<div id="holo" aria-hidden="true"></div>
+<section class="hero" id="top">
+    <div class="heroc" id="heroc">
+      <div class="intro">
+        <div class="avatar"><img src="faiz.jpg" alt="Portrait of Faiz M." width="900" height="1200"></div>
+        <div class="itext">
+          <p class="hello">Hello, I'm</p>
+          <h1>Faiz M.</h1>
+          <p class="title">Chemical Engineer and Carbon Black Manufacturing Specialist</p>
+          <div class="btns"><a class="btn primary" href="#contact">Contact info</a><a class="btn" href="guide.html">Field Guide</a><a class="btn icon" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.84-2.06 3.78-2.06C21.6 8.64 22 11.1 22 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+    <div class="cue" id="cue"><span>Scroll to walk the line</span><i></i></div>
+</section>
+
+<style>
+.ahead{text-align:center;margin-bottom:clamp(36px,5vw,56px)}
+.ahead i{display:block;width:64px;height:3px;margin:16px auto 0;background:var(--flame);border-radius:2px;box-shadow:var(--fglow)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about p.big{font-size:17.5px;color:var(--ink2);max-width:58ch}
+.about p.big:last-child{color:var(--flame);font-weight:400}
+.aimg{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line2)}
+.aimg img{display:block;width:100%;height:auto}
+@media(max-width:860px){.agrid{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="ahead reveal"><h2>About Me</h2><i></i></div>
+    <div class="agrid">
+      <div class="reveal">
+        <p class="big">I'm a chemical engineer with 7+ years in carbon black manufacturing. I currently lead plant operations at PCBL Chemical in Kochi, focused on production, process optimisation, cost per tonne and a strong safety culture.</p>
+        <p class="big">My path has taken me through four plants in four states: process engineering in Punjab, commissioning a brand-new plant in Karnataka, control-room operation in Gujarat and plant leadership in Kerala.</p>
+        <p class="big">Along the way I've learned that carbon black is won or lost in small decisions, shift after shift, and that the best answers usually come from the people who run the plant every day.</p>
+        <p class="big">Victory belongs to the most tenacious.</p>
+      </div>
+      <figure class="aimg reveal d1"><img src="holo-plant.jpg" alt="Holographic 3D overview of a carbon black plant" width="1400" height="620" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.story{height:760vh;padding:0;position:relative;background:transparent}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#holo{position:fixed;inset:0;z-index:0}
+body>section,body>div:not(#holo),body>footer{position:relative;z-index:1}
+body>section{background:var(--bg)}
+body>section.hero,body>section.story{background:transparent}
+.hero{min-height:100vh;min-height:100svh;padding:0;display:flex}
+.hero .heroc{position:relative;flex:1}
+.about{background:rgba(14,15,17,.9)!important;border-top:1px solid var(--line)}
+#holo canvas{display:block;width:100%;height:100%}
+#holo.nogl{background:url(holo-plant.jpg) center/cover}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(14,15,17,.55) 85%),linear-gradient(transparent 70%,rgba(14,15,17,.9))}
+.heroc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 140px;transition:opacity .4s,transform .4s}
+.heroc::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,96vw);height:70%;transform:translate(-50%,-52%);background:radial-gradient(ellipse at center,rgba(14,15,17,.85) 0%,rgba(14,15,17,.6) 45%,transparent 72%);z-index:-1;pointer-events:none}
+.intro{display:flex;align-items:center;gap:clamp(28px,5vw,64px);text-align:left}
+.avatar{flex:none;width:clamp(170px,20vw,250px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;border:2px solid var(--accent);box-shadow:0 0 0 8px rgba(169,188,203,.08),0 0 48px rgba(169,188,203,.35)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.hello{color:var(--ink2);font-size:18px;margin:0 0 6px}
+.heroc h1{font-size:clamp(48px,7vw,92px);text-shadow:0 2px 30px rgba(14,15,17,.8)}
+.title{color:var(--accent);font-size:clamp(17px,1.7vw,21px);font-weight:400;margin:14px 0 28px;max-width:30ch;text-shadow:0 0 24px rgba(169,188,203,.35)}
+.btn.icon{width:48px;padding:0}
+.btn.icon svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:700px){.intro{flex-direction:column;text-align:center}.title{margin-left:auto;margin-right:auto}.heroc .btns{justify-content:center}}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-size:12.5px;transition:opacity .4s}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cap{position:absolute;z-index:2;left:max(24px,calc((100vw - 1240px)/2 + 40px));bottom:110px;width:min(440px,calc(100vw - 48px));padding:24px 26px;background:rgba(8,16,32,.72);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:18px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.cap.show{opacity:1;transform:none}
+.cap .n{color:var(--flame);font-size:13px;font-weight:600;letter-spacing:.14em}
+.cap h3{font-size:clamp(24px,2.6vw,32px);margin:8px 0 10px}
+.cap p{color:var(--ink2);font-size:15.5px;margin:0 0 12px}
+.cap .mine{border-top:1px solid var(--line2);padding-top:12px;font-size:14.5px;color:var(--ink)}
+.cap .mine b{color:var(--accent);font-weight:500}
+.rail{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:34px;display:flex;align-items:center;gap:0;opacity:0;transition:opacity .4s;max-width:calc(100vw - 32px);overflow-x:auto;scrollbar-width:none}
+.rail.show{opacity:1}
+.rail button{flex:none;background:none;border:0;color:var(--mute);font:500 12px "Sora",sans-serif;letter-spacing:.12em;padding:8px 2px;cursor:pointer;white-space:nowrap}
+.rail button.on{color:var(--flame);text-shadow:0 0 14px rgba(255,122,47,.55)}
+.rail i{flex:none;width:clamp(10px,2.4vw,34px);height:1px;background:var(--line2);margin:0 8px}
+@media(max-width:700px){.cap{bottom:84px;padding:18px 20px}.cap p{font-size:14.5px}.rail{bottom:22px}.rail button{font-size:10.5px;letter-spacing:.08em}}
+</style>
+<section class="story" id="line">
+  <div class="stage" id="stage">
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <nav class="rail" id="rail" aria-label="Process units"></nav>
+  </div>
+</section>
+
+<style>
+.stats{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141619,#0e0f11)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.stats b{display:block;font:600 clamp(40px,5vw,64px) "Sora",sans-serif;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.stats b span{color:var(--accent)}
+.stats p{color:var(--mute);font-size:14.5px;margin:10px auto 0;max-width:22ch}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+</style>
+<div class="stats">
+  <div class="wrap">
+    <div class="reveal"><b><span class="count" data-to="7">0</span>+</b><p>years in carbon black manufacturing</p></div>
+    <div class="reveal d1"><b><span class="count" data-to="4">0</span></b><p>carbon black plants, in four states</p></div>
+    <div class="reveal d2"><b><span class="count" data-to="1">0</span></b><p>greenfield plant taken from erection to start-up</p></div>
+    <div class="reveal d3"><b><span class="count" data-to="2">0</span></b><p>DCS platforms: Emerson DeltaV and Yokogawa</p></div>
+  </div>
+</div>
+
+
+
+<style>
+.tl{position:relative;margin-top:16px}
+.tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--accent),var(--line2))}
+.job{position:relative;padding:0 0 40px 52px}
+.job::before{content:"";position:absolute;left:4px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:var(--glow)}
+.job .top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.job .when{color:var(--accent);font-size:14px;font-weight:500}
+.job .where{color:var(--mute);font-size:14px}
+.job h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 4px}
+.job .co{color:var(--ink2);margin:0 0 14px}
+.job ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
+.job li{color:var(--ink2);font-size:15px;padding-left:16px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--accent)}
+@media(max-width:760px){.job ul{grid-template-columns:1fr}}
+</style>
+<section class="alt" id="experience">
+  <div class="wrap">
+    <span class="kicker reveal">EXPERIENCE</span>
+    <h2 class="reveal">Four plants. <span class="hl">One process, learned end to end.</span></h2>
+    <p class="lede reveal">Process engineering, commissioning, control-room operation and plant leadership, across Punjab, Karnataka, Gujarat and Kerala.</p>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<style>
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.capc{padding:28px 26px;transition:border-color .3s,transform .3s}
+.capc:hover{border-color:var(--line2);transform:translateY(-3px)}
+.capc svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;filter:drop-shadow(0 0 8px rgba(169,188,203,.45));margin-bottom:18px}
+.capc h3{margin-bottom:8px}
+.capc p{color:var(--ink2);font-size:15px;margin:0}
+@media(max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.caps{grid-template-columns:1fr}}
+</style>
+<section id="capabilities">
+  <div class="wrap">
+    <span class="kicker reveal">CAPABILITIES</span>
+    <h2 class="reveal">What I bring <span class="hl">to a carbon black plant.</span></h2>
+    <p class="lede reveal">Matched to what the industry needs now: new capacity, volatile feedstock, tighter specs and pressure on emissions.</p>
+    <div class="caps" id="caps"></div>
+  </div>
+</section>
+
+<style>
+.eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.eq figure{margin:0;overflow:hidden}
+.eq img{display:block;width:100%;height:auto;transition:transform 1.2s}
+.eq figure:hover img{transform:scale(1.04)}
+.eq figcaption{padding:16px 20px;font-size:14.5px;color:var(--mute)}
+.eq figcaption b{display:block;color:var(--ink);font-size:17px;font-weight:500}
+.eqlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.eqlist div{padding:22px}
+.eqlist h3{font-size:16px;color:var(--accent);font-weight:500;margin-bottom:10px}
+.eqlist ul{margin:0;padding:0;list-style:none;font-size:14.5px;color:var(--ink2);display:grid;gap:6px}
+@media(max-width:860px){.eq{grid-template-columns:1fr}.eqlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.eqlist{grid-template-columns:1fr}}
+</style>
+<section class="alt" id="equipment">
+  <div class="wrap">
+    <span class="kicker reveal">EQUIPMENT AND SYSTEMS</span>
+    <h2 class="reveal">Hands-on across <span class="hl">the whole line.</span></h2>
+    <p class="lede reveal">From the hot end to the packed bag, and the control systems that run it.</p>
+    <div class="eq">
+      <figure class="card reveal"><img src="holo-reactor.jpg" alt="Holographic 3D model of a furnace black reactor" loading="lazy" width="1200" height="760"><figcaption><b>Furnace reactor</b>Combustion, choke and oil lances, quench. 3D model, illustrative.</figcaption></figure>
+      <figure class="card reveal d1"><img src="holo-dryer.jpg" alt="Holographic 3D model of a rotary dryer" loading="lazy" width="1200" height="760"><figcaption><b>Rotary dryer</b>Tail gas firebox, riding rings, trunnions, girth gear drive. 3D model, illustrative.</figcaption></figure>
+    </div>
+    <div class="eqlist">
+      <div class="card reveal"><h3>Hot end</h3><ul><li>Furnace reactors</li><li>Air preheaters</li><li>Quench systems</li></ul></div>
+      <div class="card reveal d1"><h3>Collection</h3><ul><li>Main bag filters</li><li>Pulse-jet filters</li><li>Scrubbers and blowers</li></ul></div>
+      <div class="card reveal d2"><h3>Finishing</h3><ul><li>Wet pelletizers</li><li>Rotary dryers</li><li>Conveying, silos, packing</li></ul></div>
+      <div class="card reveal d3"><h3>Control</h3><ul><li>Emerson DeltaV DCS</li><li>Yokogawa DCS</li><li>PFDs, P&amp;IDs, SOPs</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gband{overflow:hidden}
+.gband .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.gband ul{margin:22px 0 30px;padding:0;list-style:none;display:grid;gap:10px;color:var(--ink2)}
+.gband li{padding-left:22px;position:relative}
+.gband li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent);box-shadow:var(--glow)}
+.gband img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line2)}
+@media(max-width:860px){.gband .wrap{grid-template-columns:1fr}}
+</style>
+<section class="gband" id="guide">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">FOR THE INDUSTRY</span>
+      <h2>The Carbon Black <span class="hl">Field Guide.</span></h2>
+      <p class="lede">A free technical reference I write and maintain for people who make carbon black.</p>
+      <ul>
+        <li>The furnace process, unit by unit, with levers and warning signs</li>
+        <li>Interactive 3D reactor and dryer with labelled parts</li>
+        <li>ASTM test methods, cause-and-effect matrix, grade explorer</li>
+        <li>Troubleshooting, yield and BMCI calculators, news, references</li>
+      </ul>
+      <a class="btn primary" href="guide.html">Open the Field Guide</a>
+    </div>
+    <img class="reveal d1" src="holo-plant.jpg" alt="Holographic 3D overview of a carbon black plant" loading="lazy" width="1400" height="620">
+  </div>
+</section>
+
+<style>
+.contact{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(169,188,203,.12),transparent 60%),var(--bg);border-top:1px solid var(--line)}
+.contact h2{max-width:18ch;margin:0 auto}
+.contact .lede{margin:20px auto 34px}
+.contact .btns{justify-content:center}
+.contact .quote{margin-top:56px;font-size:clamp(20px,2.4vw,28px);font-weight:400;color:var(--ink2)}
+.contact .quote b{color:var(--flame);font-weight:500}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="kicker reveal">CONTACT</span>
+    <h2 class="reveal">Let's talk <span class="hl">carbon black.</span></h2>
+    <p class="lede reveal">Plant performance, process optimisation, commissioning and ramp-up, or comparing notes on a difficult grade. I'm based in Kochi, Kerala, and glad to hear from people across the industry.</p>
+    <div class="btns reveal"><a class="btn primary" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="guide.html">Read the Field Guide</a></div>
+    <p class="quote reveal"><b>Victory belongs to the most tenacious.</b></p>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Mohd Faiz</h4><p>Chemical engineer and carbon black plant manager, Kochi, India.</p></div>
+      <div><h4>Site</h4><ul><li><a href="#experience">Experience</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="guide.html">Field Guide</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="base"><span>© <span class="yr">2026</span> Mohd Faiz. Personal website. Not affiliated with any company named on it.</span><span>3D plant and equipment models are illustrative.</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* station captions for the scroll story */
+const ST=[
+ ["FEEDSTOCK","Feedstock","Heavy aromatic oil, stored hot and preheated. Its aromaticity and alkali content set the ceiling for yield and structure.","Feed quality checks and tank changes without upsets."],
+ ["REACTOR","Furnace reactor","Fuel and preheated air make a gas stream well above 1,200 °C. Oil cracks into carbon at the choke; particle size and structure are set in milliseconds.","Stable reactor operation through start-ups, grade changes and upsets."],
+ ["QUENCH","Quench and heat recovery","Water stops the reaction at a chosen point, and the smoke's heat is recovered into the process air.","Holding quench and preheat where they protect yield."],
+ ["FILTER","Main bag filter","Fabric filters separate the black. The CO- and hydrogen-rich tail gas becomes fuel for the plant.","Filtration performance: pulse air, differential pressure, bag life."],
+ ["PELLETIZE","Pelletizer","Fluffy black is beaded with water and binder so it can be handled and shipped cleanly.","Pellet quality that survives the journey to the customer."],
+ ["DRY","Rotary dryer","A tail-gas-fired drum drives the water out of the beads. Product temperature is critical, and a hot drum never stops.","Dryer reliability: rollers, drive and safe firing."],
+ ["PACK","Storage and packing","Screens, magnets and silos protect quality all the way to the customer.","Quality from silo to customer, with less fines and no metal."]
+];
+const cap=$('cap'),rail=$('rail'),cue=$('cue'),story=document.querySelector('.story');
+rail.innerHTML=ST.map((s,i)=>(i?'<i></i>':'')+`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
+let last=-2;
+function stationFor(p){const k=p*8;const i=Math.round(k);return i>=1&&i<=7&&Math.abs(k-i)<.42?i-1:-1}
+function onScroll(){
+  const r=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight;
+  const p=Math.max(0,Math.min(1,-r.top/total));
+  window.__holo&&window.__holo.setProgress(p);
+  const inStory=r.top<=0&&r.bottom>=innerHeight;
+  cue.style.opacity=Math.max(0,1-scrollY/300);
+  rail.classList.toggle('show',inStory&&p>.04&&p<.97);
+  const i=inStory?stationFor(p):-1;
+  if(i!==last){last=i;rail.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+    if(i<0){cap.classList.remove('show')}else{const s=ST[i];cap.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')} / 07</span><h3>${s[1]}</h3><p>${s[2]}</p><p class="mine"><b>My focus:</b> ${s[3]}</p>`;cap.classList.add('show')}}
+  $('hdr').classList.toggle('solid',scrollY>40);
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=(+b.dataset.i+1)/8,total=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+p*total,behavior:'smooth'})});
+window.__onHolo=onScroll;onScroll();
+
+/* content */
+const JOBS=[
+ {w:"Sep 2023 – present",p:"Kochi, Kerala",t:"Plant Manager",c:"PCBL Chemical (Assistant Manager)",l:["Plant operations: production targets, reliability, capacity utilisation","Process optimisation to cut losses and lift productivity","Cost, energy and utility efficiency","Safety culture, EHS compliance and risk management","Reliability and preventive maintenance with engineering","Leading and developing cross-functional teams"]},
+ {w:"Aug 2022 – Sep 2023",p:"Gujarat",t:"Senior Production Executive",c:"Continental Carbon",l:["Ran the plant on Emerson DeltaV DCS to SOP","Start-ups, shutdowns and emergency handling","Monitoring and optimising key parameters","Troubleshooting with maintenance teams","Quality release with the laboratory","Filtration: pulse air, differential and inlet pressure"]},
+ {w:"Oct 2020 – Aug 2022",p:"Karnataka",t:"Production Executive",c:"Epsilon Carbon",l:["Erection, commissioning and start-up of a new plant","Prepared PFDs, P&IDs and conceptual layouts","Operated Yokogawa and Emerson DCS","Reactors, dryers, bag filters, scrubbers and blowers","Preventive and shutdown maintenance coordination","Work permits, HSE practice and shift management"]},
+ {w:"Jul 2019 – Oct 2020",p:"Ludhiana, Punjab",t:"Process Engineer",c:"Ralson Goodluck Carbon",l:["Reactors, dryers, pelletizers and pulse-jet filters","Adjusted operating conditions for quality and output","Wrote SOPs and trained new team members","Plant start-up and shutdown to the operating manual"]}
+];
+$('jobs').innerHTML=JOBS.map((j,i)=>`<article class="job reveal${i?' d1':''}"><div class="top"><span class="when">${j.w}</span><span class="where">${j.p}</span></div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const IC={
+ ops:'<path d="M4 20h16M6 20V10l4-3v13M14 20V6l4-2v16"/><path d="M8 12h0M16 9h0"/>',
+ build:'<path d="M3 21h18M5 21V9h6v12M13 21V4l6 3v14"/><path d="M7 12h2M7 15h2M15 9h2M15 12h2M15 15h2"/>',
+ cost:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+ quality:'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
+ air:'<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 15h15a3 3 0 1 1-3 3"/><path d="M3 12h8"/>',
+ safety:'<path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/>'
+};
+const CAPS=[["ops","Plant operations","Production targets with stable quality, every shift, through start-ups, shutdowns and upsets."],["build","Commissioning and ramp-up","New lines from erection and pre-commissioning to stable production, as the industry adds capacity."],["cost","Yield and cost per tonne","Process optimisation, energy conservation and better use of utilities when feedstock prices swing."],["quality","Quality to specification","Reactor, dryer and pelletizer parameters held tight with the laboratory, as specs get stricter."],["air","Emissions and clean operation","Filtration, combustion control and energy recovery under rising scrutiny of CO\u2082 and dust."],["safety","Safety and people","SOPs, permits, isolation discipline and training, so the team runs the plant without shortcuts."]];
+$('caps').innerHTML=CAPS.map((c,i)=>`<div class="capc card reveal d${i%3}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[c[0]]}</svg><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+
+/* reveal and count-up */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('.count').forEach(c=>{const to=+c.dataset.to;if(still){c.textContent=to;return}const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0)})}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const mb=$('menuBtn');mb.addEventListener('click',()=>{const o=$('nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+document.querySelectorAll('.yr').forEach(y=>y.textContent=new Date().getFullYear());
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import {mountHolo} from './holo.js';
+const el=document.getElementById('holo');
+try{window.__holo=mountHolo(el);}catch(e){el.classList.add('nogl')}
+if(!window.__holo)el.classList.add('nogl');
+window.__onHolo&&window.__onHolo();
+</script>
+</body>
+</html>

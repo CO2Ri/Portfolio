@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Black Field Guide</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="claude:search" content="A technical field guide for carbon black professionals in a calm, handbook-like dark design. Readers search the guide with suggestions, follow a four-stage map of ten chapters, use a block flow diagram of the furnace black process, inspect 3D models of a furnace reactor and rotary dryer, read test methods, a cause-and-effect matrix, an ASTM grade chart, troubleshooting entries, calculators, industry news, a glossary and references.">
+<meta name="description" content="Carbon Black Field Guide by Mohd Faiz: the furnace black process, equipment in 3D, ASTM test methods, grades, troubleshooting, calculators and industry news, with references.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ---------- Field Guide: handbook layout ---------- */
+:root{--rail:248px;--read:70ch}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--flame);z-index:60;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--bg2)}
+
+/* hero */
+.ghero{padding:calc(72px + clamp(44px,6vw,80px)) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line);background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,var(--bg);background-blend-mode:normal}
+.ghero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 30% 40%,var(--bg) 30%,rgba(14,15,17,.86) 60%,rgba(14,15,17,.6));pointer-events:none}
+.ghero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 22px}
+.crumb a{color:var(--mute);text-decoration:none}
+.crumb a:hover{color:var(--ink)}
+.ghero h1{font-size:clamp(42px,5.6vw,74px);letter-spacing:-.035em}
+.ghero h1 span{display:block;color:var(--accent)}
+.ghero .sub{color:var(--ink2);font-size:clamp(17px,1.5vw,19px);max-width:48ch;margin:20px 0 30px}
+.sbox{position:relative;max-width:580px}
+.sfield{position:relative}
+.sfield svg{position:absolute;left:20px;top:50%;width:20px;height:20px;transform:translateY(-50%);stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.sfield input{width:100%;min-height:60px;padding:0 64px 0 54px;font-size:16.5px;background:var(--panel);border-radius:16px}
+.sfield kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.sfield input:focus+kbd{opacity:0}
+.sugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.sugg button{font:400 13.5px "Sora",sans-serif;color:var(--ink2);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 13px;cursor:pointer}
+.sugg button:hover{border-color:var(--ink2);color:var(--ink)}
+.results{position:absolute;left:0;right:0;top:66px;z-index:20;display:grid;gap:0;background:var(--panel);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.results:empty{display:none}
+.results>p{padding:16px 18px;margin:0}
+.res{display:block;padding:14px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.res:last-child{border-bottom:0}
+.res:hover,.res:focus-visible{background:var(--panel2);outline:none}
+.res small{display:block;color:var(--flame);font-size:12.5px;font-weight:500}
+.res b{display:block;font-weight:500;margin:2px 0}
+.res span{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:var(--mute);margin-top:30px}
+.meta b{color:var(--ink);font-weight:500}
+.plate{position:relative;margin:0;padding:10px;border:1px solid var(--line2);border-radius:6px;background:var(--bg2)}
+.plate::before,.plate::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--flame)}
+.plate::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.plate::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.plate img{display:block;width:100%;height:auto;border-radius:2px}
+.plate figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--mute);padding:10px 4px 0}
+@media(max-width:900px){.ghero .wrap{grid-template-columns:1fr}.plate{max-width:560px}}
+
+/* chapter map */
+.map{padding:clamp(48px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.map h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:6px}
+.map>.wrap>p{color:var(--mute);margin:0 0 32px}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.stage{position:relative;padding:28px 24px 0 0}
+.stage::before{content:"";position:absolute;top:6px;left:0;right:0;height:1px;background:var(--line2)}
+.stage::after{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.stage:first-child::after{border-color:var(--flame);background:var(--flame)}
+.stage h3{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:12px}
+.stage ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.stage a{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 6px;padding:10px 12px 10px 0;text-decoration:none;color:var(--ink);border-radius:10px;transition:background .15s}
+.stage a:hover{background:var(--panel)}
+.stage a i{font-style:normal;font-size:13px;color:var(--accent);font-weight:500;padding-top:2px;padding-left:2px}
+.stage a b{font-weight:500;font-size:16px}
+.stage a span{grid-column:2;font-size:13.5px;color:var(--mute);line-height:1.45}
+@media(max-width:980px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:560px){.stages{grid-template-columns:1fr}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:clamp(40px,5vw,72px)}
+.toc{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:clamp(56px,7vw,88px) 0 24px}
+.toc p{font-size:13px;color:var(--mute);margin:22px 0 8px}
+.toc p:first-child{margin-top:0}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line2)}
+.toc a{display:flex;gap:10px;padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none;font-size:14.5px;line-height:1.4;transition:color .15s,border-color .15s}
+.toc a i{font-style:normal;color:var(--mute);font-size:12.5px;width:18px;flex:none;padding-top:1px}
+.toc a:hover{color:var(--ink)}
+.toc a.on{border-left-color:var(--flame);color:var(--ink);font-weight:500}
+.toc a.on i{color:var(--flame)}
+.tocfoot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;display:grid;gap:8px}
+.tocfoot a{color:var(--mute);text-decoration:none}
+.tocfoot a:hover{color:var(--ink)}
+
+/* mobile contents bar */
+.mbar{display:none;position:sticky;top:72px;z-index:40;background:rgba(14,15,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mbar>button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 clamp(18px,4vw,40px);background:none;border:0;color:var(--ink);font:400 15px "Sora",sans-serif;cursor:pointer;text-align:left}
+.mbar>button small{color:var(--mute);font-size:13px}
+.mbar>button svg{margin-left:auto;width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:2;transition:transform .2s}
+.mbar>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.mpanel{max-height:60vh;overflow:auto;padding:0 clamp(18px,4vw,40px) 16px;border-top:1px solid var(--line)}
+.mpanel[hidden]{display:none}
+.mpanel a{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2);text-decoration:none}
+.mpanel a i{font-style:normal;color:var(--mute);width:20px}
+.mpanel a.on{color:var(--flame)}
+@media(max-width:1100px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}.mbar{display:block}html{scroll-padding-top:136px}}
+
+/* sections */
+.doc section{padding:clamp(56px,7vw,88px) 0;border-bottom:1px solid var(--line)}
+.doc section:last-child{border-bottom:0}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 18px;align-items:baseline}
+.sh .no{grid-row:2;grid-column:1;font:500 15px "Sora",sans-serif;color:var(--flame);font-variant-numeric:tabular-nums;transform:translateY(-.4em)}
+.sh h2{grid-row:2;grid-column:2;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em}
+.sh .grp{grid-row:1;grid-column:2;font-size:14px;color:var(--mute);margin:0 0 8px}
+.sh .anc{grid-row:2;grid-column:3;color:var(--mute);text-decoration:none;font-size:20px;opacity:0;transition:opacity .15s;padding:4px 8px;border-radius:8px;background:none;border:0;cursor:pointer;font-family:inherit}
+.sh:hover .anc,.sh .anc:focus-visible{opacity:1}
+.sh .anc:hover{color:var(--ink);background:var(--panel)}
+.doc .lede{font-size:17.5px;max-width:var(--read);margin:18px 0 36px}
+.note{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:16px;max-width:var(--read)}
+.note svg{flex:none;width:17px;height:17px;stroke:var(--mute);fill:none;stroke-width:2;margin-top:3px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+
+/* tables */
+.tbl{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.tbl .scroll{overflow-x:auto}
+.tbl table{font-size:14.5px}
+.tbl th{position:sticky;top:0;background:var(--panel);padding:13px 16px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:rgba(255,255,255,.025)}
+.tbl td:first-child{color:var(--ink)}
+
+/* 1 process */
+.pfd{padding:20px;overflow-x:auto}
+.pfd svg{display:block;width:100%;min-width:860px;height:auto}
+.pfd .blk{cursor:pointer}
+.pfd .blk rect{fill:var(--panel);stroke:var(--line2);stroke-width:1.2;transition:fill .2s,stroke .2s}
+.pfd .blk:hover rect{stroke:var(--accent)}
+.pfd .blk.on rect{fill:var(--flame);stroke:var(--flame)}
+.pfd .blk.on text{fill:var(--flame-ink)}
+.pfd .blk:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
+.pfd text{font:500 12.5px "Sora",sans-serif;fill:var(--ink)}
+.pfd .lbl{font-size:11.5px;fill:var(--mute)}
+.pfd .arrow{stroke:var(--mute);stroke-width:1.4;fill:none}
+.pfd .gas{stroke:var(--flame);stroke-dasharray:5 4}
+.stat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:20px;padding:clamp(22px,3vw,32px)}
+.stat h3{font-size:24px;margin-bottom:12px}
+.stat p{color:var(--ink2)}
+.stat h4{font-size:14px;color:var(--mute);margin:22px 0 8px;font-weight:500;letter-spacing:0}
+.stat ul{margin:0;padding-left:18px;color:var(--ink2)}
+.stat li{margin-bottom:6px}
+.stat li::marker{color:var(--flame)}
+.kv{border-top:1px solid var(--line2)}
+.kv div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14.5px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500}
+.pnav{display:flex;gap:8px;margin-top:22px}
+@media(max-width:820px){.stat{grid-template-columns:1fr}}
+
+/* 2 equipment */
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2)}
+.seg .chip{border:0;min-height:36px}
+.vbar .sp{flex:1}
+.vwrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+#viewer{position:relative;aspect-ratio:16/10;background:#101215;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+#viewer.grab canvas{cursor:grabbing}
+.vtip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12.5px;color:var(--ink2);background:rgba(14,15,17,.82);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;pointer-events:none;transition:opacity .4s}
+.vtip b{color:var(--ink);font-weight:500}
+.vtip span{width:3px;height:3px;border-radius:50%;background:var(--mute)}
+.vtip.gone{opacity:0}
+@media(max-width:480px){.vtip{font-size:11.5px;padding:6px 11px;gap:6px}}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);font:600 13px "Sora",sans-serif;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.pin.on{background:var(--flame);border-color:var(--flame);color:var(--flame-ink);box-shadow:var(--fglow)}
+.vfail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+.vhint{font-size:13px;color:var(--mute);margin-top:10px}
+.side{padding:8px 18px 18px}
+.parts{list-style:none;margin:0 0 14px;padding:0}
+.parts button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;font:300 15px "Sora",sans-serif;color:var(--ink2);cursor:pointer;min-height:44px}
+.parts li:last-child button{border-bottom:0}
+.parts button:hover{color:var(--ink)}
+.parts b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);font-size:12.5px;font-weight:500;flex:none}
+.parts button[aria-current=true]{color:var(--ink);font-weight:500}
+.parts button[aria-current=true] b{background:var(--flame);border-color:var(--flame);color:var(--flame-ink)}
+#partDesc{border-top:1px solid var(--line2);padding-top:14px}
+#partDesc h4{font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+#partDesc p{margin:0;font-size:14.5px;color:var(--ink2)}
+@media(max-width:900px){.vwrap{grid-template-columns:1fr}}
+
+/* 3 tests, 4 effects */
+.tests td:first-child{font-weight:500;min-width:150px}
+.tests td:nth-child(2){white-space:nowrap}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child,.mx td:last-child,.mx th:last-child{text-align:left}
+.mx td:nth-child(n+2):nth-child(-n+5){font-size:17px}
+.mx .u{color:var(--up);font-weight:600}
+.mx .d{color:var(--down);font-weight:600}
+.mx .n{color:var(--mute)}
+.mx td:last-child{font-size:14px;color:var(--mute);min-width:260px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--mute);margin-top:14px}
+.key b{font-weight:600;margin-right:6px}
+
+/* 5 grades */
+.gwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.chart{padding:16px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:12px "Sora",sans-serif;fill:var(--mute)}
+.chart .lab{fill:var(--ink);font-weight:600}
+.chart .pt{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.legend .chip{min-height:32px;padding:0 12px;font-size:13px}
+.legend .chip[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+.legend .chip[aria-pressed=false]{opacity:.4}
+.legend .chip i{width:9px;height:9px;border-radius:50%;margin-right:8px;display:inline-block}
+.gtab{max-height:540px;overflow:auto}
+.gtab tr{cursor:pointer}
+.gtab tr.on td{background:var(--red-soft);color:var(--ink)}
+.gtab td,.gtab th{padding-left:14px;padding-right:10px}
+@media(max-width:900px){.gwrap{grid-template-columns:1fr}}
+
+/* 6 troubleshooting */
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tbar input{flex:1 1 280px;border-radius:12px}
+.tbar .btns{gap:6px}
+.tbar .chip{min-height:34px;font-size:13.5px}
+.tlist{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.ti{border-bottom:1px solid var(--line)}
+.ti:last-child{border-bottom:0}
+.ti[hidden]{display:none}
+.ti summary{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;cursor:pointer;list-style:none;transition:background .15s}
+.ti summary:hover{background:rgba(255,255,255,.025)}
+.ti summary::-webkit-details-marker{display:none}
+.ti summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.ti[open] summary::after{transform:rotate(-135deg)}
+.ti[open]{background:var(--panel)}
+.ti .area{font-size:13px;font-weight:500;color:var(--mute)}
+.ti .sym{font:500 16.5px "Sora",sans-serif;color:var(--ink)}
+.ti .crit{display:inline-block;margin-left:10px;font:500 11.5px "Sora",sans-serif;color:var(--flame);border:1px solid rgba(255,122,47,.5);border-radius:999px;padding:1px 9px;vertical-align:2px}
+.ti .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 20px 22px 156px}
+.ti h5{margin:0 0 8px;font:500 13.5px "Sora",sans-serif;color:var(--mute)}
+.ti ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+.ti li{margin-bottom:4px}
+#tnone{padding:18px 20px;margin:0}
+@media(max-width:700px){.ti summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ti .area{grid-column:1/-1}.ti .body{grid-template-columns:1fr;padding-left:20px}}
+
+/* 7 calculators */
+.calcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.calc{padding:24px;display:flex;flex-direction:column}
+.calc h3{font-size:19px;margin-bottom:6px}
+.calc p.mute{font-size:14px;min-height:3em}
+.calc label{display:grid;gap:6px;font-size:13.5px;color:var(--ink2);margin-bottom:12px}
+.calc input{width:100%;border-radius:10px;min-height:46px;font-variant-numeric:tabular-nums}
+.outs{margin-top:auto;padding-top:8px;display:grid;gap:8px}
+.out{border-top:1px solid var(--line2);padding-top:12px}
+.out b{display:block;font:500 30px "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.out:first-child b{color:var(--flame)}
+.out span{font-size:13px;color:var(--mute)}
+.calc .small{margin:12px 0 0}
+@media(max-width:1000px){.calcs{grid-template-columns:1fr}}
+
+/* 8 news */
+.news{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.nw{display:grid;grid-template-columns:104px minmax(0,1fr) 150px;gap:20px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.nw:last-child{border-bottom:0}
+.nw time{font-weight:500;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.nw a{font-weight:500;color:var(--ink);text-decoration:none}
+.nw a:hover{color:var(--flame)}
+.nw p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.nw .tag{font-size:13px;color:var(--mute);text-align:right}
+@media(max-width:700px){.nw{grid-template-columns:1fr;gap:4px}.nw .tag{text-align:left}}
+
+/* 9 glossary, 10 refs */
+#gq{width:min(420px,100%);border-radius:12px}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:20px 0 0}
+.gl div{padding:14px 0;border-top:1px solid var(--line)}
+.gl dt{font-weight:500}
+.gl dd{margin:3px 0 0;color:var(--mute);font-size:14.5px}
+@media(max-width:700px){.gl{grid-template-columns:1fr}}
+.refs{margin:20px 0 0;padding-left:30px;font-size:14.5px;color:var(--ink2)}
+.refs li{padding:8px 0 8px 4px;border-bottom:1px solid var(--line)}
+.refs li::marker{color:var(--mute);font-size:13px}
+.refs li:target{background:var(--red-soft)}
+.review{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px;margin-top:32px;font-size:14.5px;color:var(--ink2)}
+.review svg{width:36px;height:36px}
+.review b{color:var(--ink)}
+
+/* back to top */
+.totop{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:45;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--ink2)}
+.totop svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;z-index:70;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="hdr solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="mk" viewBox="0 0 36 36" aria-hidden="true"><path class="hx" d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z"/><g class="ag"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle class="em" cx="25" cy="11.6" r="1.7"/></svg><span class="tx"><b>Faiz M.</b><small>Making carbon black plants safer and more efficient</small></span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="guide.html" aria-current="page">Field Guide</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="ghero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="index.html">Home</a> / Field Guide</p>
+      <h1>Carbon Black <span>Field Guide</span></h1>
+      <p class="sub">A practical handbook for people who make carbon black. The furnace process, the equipment, lab tests, grades and fixes for common problems, all with sources.</p>
+      <div class="sbox">
+        <form class="search" id="searchForm" role="search">
+          <label for="q" class="sr">Search the guide</label>
+          <div class="sfield">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search a symptom, test or unit" autocomplete="off" aria-controls="results">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+        </form>
+        <div class="results" id="results" aria-live="polite"></div>
+        <div class="sugg" id="sugg"><span>Try</span><button type="button">High dryer amps</button><button type="button">OAN low</button><button type="button">Black smoke</button><button type="button">N330</button><button type="button">BMCI</button></div>
+      </div>
+      <div class="meta"><span>By <b>Mohd Faiz</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>27</b> sources</span></div>
+    </div>
+    <figure class="plate"><img src="holo-reactor.jpg" alt="3D model of a furnace black reactor, shown as a wireframe" width="1200" height="760"><figcaption><span>Furnace reactor, 3D model</span><span>Illustrative</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="map" aria-labelledby="mapH">
+  <div class="wrap">
+    <h2 id="mapH">How the guide is organised</h2>
+    <p>Ten chapters in four stages, from how the line works to what to do when it doesn't.</p>
+    <div class="stages">
+      <div class="stage"><h3>Learn the line</h3><ul>
+        <li><a href="#process"><i>1</i><b>Process overview</b><span>Feedstock to bag, unit by unit</span></a></li>
+        <li><a href="#equipment"><i>2</i><b>Equipment in 3D</b><span>Reactor and dryer, part by part</span></a></li></ul></div>
+      <div class="stage"><h3>Measure the product</h3><ul>
+        <li><a href="#tests"><i>3</i><b>Test methods</b><span>What each lab test tells you</span></a></li>
+        <li><a href="#effects"><i>4</i><b>Cause and effect</b><span>Which lever moves which property</span></a></li>
+        <li><a href="#grades"><i>5</i><b>ASTM grades</b><span>Iodine and OAN by grade</span></a></li></ul></div>
+      <div class="stage"><h3>Solve problems</h3><ul>
+        <li><a href="#trouble"><i>6</i><b>Troubleshooting</b><span>Symptoms, causes, first checks</span></a></li>
+        <li><a href="#calc"><i>7</i><b>Calculators</b><span>Yield, savings and BMCI</span></a></li></ul></div>
+      <div class="stage"><h3>Stay current</h3><ul>
+        <li><a href="#news"><i>8</i><b>Industry update</b><span>Recent news that matters</span></a></li>
+        <li><a href="#glossary"><i>9</i><b>Glossary</b><span>Terms in plain words</span></a></li>
+        <li><a href="#refs"><i>10</i><b>References</b><span>Every source, numbered</span></a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<div class="mbar" id="mbar">
+  <button type="button" id="mBtn" aria-expanded="false" aria-controls="mPanel"><small>Contents</small><span id="mCur">Process overview</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="mpanel" id="mPanel" hidden></div>
+</div>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="Contents">
+    <nav id="toc">
+      <p>Learn the line</p>
+      <ol><li><a href="#process"><i>1</i>Process overview</a></li><li><a href="#equipment"><i>2</i>Equipment in 3D</a></li></ol>
+      <p>Measure the product</p>
+      <ol><li><a href="#tests"><i>3</i>Test methods</a></li><li><a href="#effects"><i>4</i>Cause and effect</a></li><li><a href="#grades"><i>5</i>ASTM grades</a></li></ol>
+      <p>Solve problems</p>
+      <ol><li><a href="#trouble"><i>6</i>Troubleshooting</a></li><li><a href="#calc"><i>7</i>Calculators</a></li></ol>
+      <p>Stay current</p>
+      <ol><li><a href="#news"><i>8</i>Industry update</a></li><li><a href="#glossary"><i>9</i>Glossary</a></li><li><a href="#refs"><i>10</i>References</a></li></ol>
+    </nav>
+    <div class="tocfoot"><a href="#top">Back to top</a><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Suggest a correction</a></div>
+  </aside>
+  <main class="doc">
+
+<section id="process">
+  <div class="sh"><span class="no">01</span><h2>Process overview</h2><button class="anc" type="button" data-id="process" aria-label="Copy link to Process overview">#</button><p class="grp">Learn the line</p></div>
+  <p class="lede">Almost all rubber-grade carbon black is made by the oil furnace process. Heavy aromatic oil is sprayed into a very hot gas stream, cracks into carbon, and is then collected, pelletized and dried.<sup class="ref"><a href="#ref14">14</a></sup><sup class="ref"><a href="#ref16">16</a></sup> Select a unit on the diagram to read about it.</p>
+  <div class="pfd panel"><svg id="pfd" viewBox="0 0 1100 250" role="group" aria-label="Block flow diagram of the furnace black process"></svg></div>
+  <div class="stat panel" id="stat"></div>
+</section>
+
+<section id="equipment">
+  <div class="sh"><span class="no">02</span><h2>Equipment in 3D</h2><button class="anc" type="button" data-id="equipment" aria-label="Copy link to Equipment in 3D">#</button><p class="grp">Learn the line</p></div>
+  <p class="lede">Two of the units that matter most on any line, modelled in detail. Pick a number to read about that part. The models are illustrative, not a specific plant's design.</p>
+  <div class="vbar">
+    <div class="seg" role="group" aria-label="Model">
+      <button class="chip" data-model="reactor" aria-pressed="true">Furnace reactor</button>
+      <button class="chip" data-model="dryer" aria-pressed="false">Rotary dryer</button>
+    </div>
+    <span class="sp"></span>
+    <button class="chip" id="cutBtn" aria-pressed="false">Show cutaway</button>
+    <button class="chip" id="resetBtn">Reset view</button>
+  </div>
+  <div class="vwrap">
+    <div><div id="viewer"></div><p class="vhint">Select a number to fly to that part. Reset view brings you back.</p></div>
+    <div class="side panel"><ol class="parts" id="parts"></ol><div id="partDesc"></div></div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="sh"><span class="no">03</span><h2>Properties and test methods</h2><button class="anc" type="button" data-id="tests" aria-label="Copy link to Properties and test methods">#</button><p class="grp">Measure the product</p></div>
+  <p class="lede">The tests every plant laboratory runs, what each one tells you and where to look in the process when a result moves.</p>
+  <div class="tbl"><div class="scroll"><table class="tests"><thead><tr><th>Property</th><th>Method</th><th>Unit</th><th>What it tells you</th><th>Main process influences</th></tr></thead><tbody id="testRows"></tbody></table></div></div>
+</section>
+
+<section id="effects">
+  <div class="sh"><span class="no">04</span><h2>Cause and effect</h2><button class="anc" type="button" data-id="effects" aria-label="Copy link to Cause and effect">#</button><p class="grp">Measure the product</p></div>
+  <p class="lede">The usual direction of change when one lever is raised and everything else is held constant.<sup class="ref"><a href="#ref14">14</a></sup> How big the effect is depends on reactor design, feedstock and grade, so confirm on your own trends before acting.</p>
+  <div class="tbl"><div class="scroll"><table class="mx"><thead><tr><th>Lever raised</th><th>Surface area</th><th>Structure (OAN)</th><th>Yield</th><th>Tint</th><th>Notes</th></tr></thead><tbody id="mxRows"></tbody></table></div></div>
+  <div class="key"><span><b class="u" style="color:var(--up)">↑</b>Increases</span><span><b style="color:var(--down)">↓</b>Decreases</span><span><b>–</b>Little or no direct effect</span></div>
+</section>
+
+<section id="grades">
+  <div class="sh"><span class="no">05</span><h2>ASTM rubber grades</h2><button class="anc" type="button" data-id="grades" aria-label="Copy link to ASTM rubber grades">#</button><p class="grp">Measure the product</p></div>
+  <p class="lede">Typical iodine number and OAN for common N-series grades.<sup class="ref"><a href="#ref1">1</a></sup> The first digit is the surface area group and the last two digits only tell grades apart. Select a grade on the chart or in the table.</p>
+  <div class="gwrap">
+    <div class="chart panel"><div class="legend" id="legend"></div><svg id="gchart" role="img" aria-label="Scatter chart of carbon black grades by iodine number and OAN"></svg></div>
+    <div class="tbl gtab"><table><thead><tr><th>Grade</th><th>Iodine, g/kg</th><th>OAN, mL/100 g</th><th>Typical use</th></tr></thead><tbody id="gRows"></tbody></table></div>
+  </div>
+  <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Values are typical targets from the ASTM D1765 classification tables. Check the current edition and your customer specifications before use.</p>
+</section>
+
+<section id="trouble">
+  <div class="sh"><span class="no">06</span><h2>Troubleshooting</h2><button class="anc" type="button" data-id="trouble" aria-label="Copy link to Troubleshooting">#</button><p class="grp">Solve problems</p></div>
+  <p class="lede">Each entry gives the symptom, the likely causes and the first checks to make, from shift experience. For entries marked safety-critical, your site's emergency and permit procedures always come first.</p>
+  <div class="tbar"><input type="search" id="tq" placeholder="Filter, e.g. amps, fines, smoke" aria-label="Filter troubleshooting"><div class="btns" id="tf"></div></div>
+  <div class="tlist" id="tlist"></div>
+  <p class="mute" id="tnone" hidden>No entry matches. Try a broader word.</p>
+</section>
+
+<section id="calc">
+  <div class="sh"><span class="no">07</span><h2>Calculators</h2><button class="anc" type="button" data-id="calc" aria-label="Copy link to Calculators">#</button><p class="grp">Solve problems</p></div>
+  <p class="lede">Quick numbers for shift and monthly reviews. Everything is worked out in your browser and nothing is stored.</p>
+  <div class="calcs">
+    <div class="calc panel">
+      <h3>Yield and oil usage</h3>
+      <p class="mute">Over the same period, on a dry basis.</p>
+      <label>Feedstock fed, kg/h<input type="number" id="c_oil" value="4200" min="0" inputmode="decimal"></label>
+      <label>Carbon black made, kg/h<input type="number" id="c_cb" value="2350" min="0" inputmode="decimal"></label>
+      <div class="outs" aria-live="polite"><div class="out"><b id="o_y">–</b><span>Yield on feedstock</span></div>
+      <div class="out"><b id="o_s">–</b><span>Tonnes of feedstock per tonne of black</span></div></div>
+    </div>
+    <div class="calc panel">
+      <h3>Value of a yield gain</h3>
+      <p class="mute">Feedstock saved by making the same output at a higher yield.</p>
+      <label>Current yield, %<input type="number" id="c_y" value="56" min="1" max="99" inputmode="decimal"></label>
+      <label>Yield gain, points<input type="number" id="c_g" value="1" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Feedstock price per tonne<input type="number" id="c_p" value="45000" min="0" inputmode="decimal"></label>
+      <label>Annual output, tonnes<input type="number" id="c_t" value="100000" min="0" inputmode="decimal"></label>
+      <div class="outs" aria-live="polite"><div class="out"><b id="o_yr">–</b><span>Saving per year</span></div>
+      <div class="out"><b id="o_pt">–</b><span>Saving per tonne of black</span></div></div>
+    </div>
+    <div class="calc panel">
+      <h3>Feedstock BMCI</h3>
+      <p class="mute">Bureau of Mines Correlation Index from boiling point and specific gravity.<sup class="ref"><a href="#ref18">18</a></sup></p>
+      <label>Mean average boiling point, °C<input type="number" id="c_bp" value="420" inputmode="decimal"></label>
+      <label>Specific gravity at 60/60 °F<input type="number" id="c_sg" value="1.08" step="0.001" inputmode="decimal"></label>
+      <div class="outs" aria-live="polite"><div class="out"><b id="o_b">–</b><span>BMCI</span></div></div>
+      <p class="small mute">BMCI = 48,640 / K + 473.7 × SG − 456.8, with K the boiling point in kelvin.</p>
+    </div>
+  </div>
+  <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>The default inputs are illustrative examples, not plant data.</p>
+</section>
+
+<section id="news">
+  <div class="sh"><span class="no">08</span><h2>Industry update</h2><button class="anc" type="button" data-id="news" aria-label="Copy link to Industry update">#</button><p class="grp">Stay current</p></div>
+  <p class="lede">Recent developments that matter for plant people, with links to the original reports. Reviewed December 2026.</p>
+  <div class="news" id="newsList"></div>
+</section>
+
+<section id="glossary">
+  <div class="sh"><span class="no">09</span><h2>Glossary</h2><button class="anc" type="button" data-id="glossary" aria-label="Copy link to Glossary">#</button><p class="grp">Stay current</p></div>
+  <p class="lede">The words you'll hear in the control room and the lab, explained plainly.</p>
+  <input type="search" id="gq" placeholder="Filter terms" aria-label="Filter glossary">
+  <dl class="gl" id="gl"></dl>
+</section>
+
+<section id="refs">
+  <div class="sh"><span class="no">10</span><h2>References</h2><button class="anc" type="button" data-id="refs" aria-label="Copy link to References">#</button><p class="grp">Stay current</p></div>
+  <ol class="refs" id="refList"></ol>
+  <div class="review panel"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z" fill="none" stroke="#a9bccb" stroke-width="1.6" stroke-linejoin="round"/><g fill="#c9cdd2"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle cx="25" cy="11.6" r="1.7" fill="#ff7a2f"/></svg><div><b>About this guide.</b> Written and reviewed by Mohd Faiz, chemical engineer and carbon black plant manager. It is general guidance for learning and does not replace your plant's procedures, design documents or the current editions of the standards cited. Spotted an error? <a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Send a correction on LinkedIn</a>.</div></div>
+</section>
+
+  </main>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Mohd Faiz</h4><p>Chemical engineer and carbon black plant manager, Kochi, India.</p></div>
+      <div><h4>Site</h4><ul><li><a href="index.html">Profile</a></li><li><a href="guide.html">Field Guide</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="base"><span>© <span class="yr">2026</span> Mohd Faiz. Personal website. Not affiliated with any company named on it.</span><span>3D models are illustrative.</span></div>
+  </div>
+</footer>
+
+<script src="guide.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('.doc section')];
+const names=Object.fromEntries([...document.querySelectorAll('#toc a')].map(a=>[a.getAttribute('href').slice(1),a.textContent.replace(/^\d+/,'')]));
+/* mobile contents */
+$('mPanel').innerHTML=[...document.querySelectorAll('#toc a')].map(a=>`<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`).join('');
+const mBtn=$('mBtn'),mPanel=$('mPanel');
+const setM=o=>{mBtn.setAttribute('aria-expanded',o);mPanel.hidden=!o};
+mBtn.addEventListener('click',()=>setM(mPanel.hidden));
+mPanel.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+let sy0=0;addEventListener('scroll',()=>{if(mPanel.hidden){sy0=scrollY;return}if(Math.abs(scrollY-sy0)>240)setM(false)},{passive:true});
+mBtn.addEventListener('click',()=>sy0=scrollY);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;$('mCur').textContent=names[id]||'';mPanel.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>io.observe(s));
+/* progress and back to top */
+const prog=$('prog'),top=$('totop'),doc=document.querySelector('.doc');
+let tick=false;
+function onScroll(){tick=false;const r=doc.getBoundingClientRect(),t=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));prog.style.transform=`scaleX(${r.top<0?t:0})`;top.classList.toggle('show',scrollY>innerHeight*1.2)}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+top.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('q').focus({preventScroll:true})});
+/* search: shortcut, suggestions, dismiss */
+const q=$('q'),res=$('results');
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus()}
+  if(e.key==='Escape'&&document.activeElement===q){q.value='';res.innerHTML=''}});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q.value=b.textContent;q.dispatchEvent(new Event('input'));q.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))res.innerHTML=''});
+res.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>res.innerHTML='',50)});
+/* copy section link */
+const toast=$('toast');let tt;
+document.querySelectorAll('.anc').forEach(b=>b.addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+b.dataset.id;let ok=true;try{await navigator.clipboard.writeText(url)}catch(err){ok=false}history.replaceState(null,'','#'+b.dataset.id);toast.textContent=ok?'Link copied':'Link added to the address bar';toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}));
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
