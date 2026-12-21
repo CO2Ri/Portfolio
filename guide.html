@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261221c">
 <style>
 /* ---------- Field Guide: handbook layout ---------- */
-:root{--rail:248px;--read:70ch}
+:root{--rail:220px;--read:72ch}
+body .wrap{max-width:1320px}
 .prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--flame);z-index:60;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--bg2)}
@@ -58,6 +59,21 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 .plate img{display:block;width:100%;height:auto;border-radius:2px}
 .plate figcaption{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--mute);padding:10px 4px 0}
 @media(max-width:900px){.ghero .wrap{grid-template-columns:1fr}.plate{max-width:560px}}
+
+
+/* quick access */
+.quick{display:grid;gap:10px}
+.qh{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.qc{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line2);border-radius:16px;background:rgba(26,29,33,.78);backdrop-filter:blur(6px);text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.qc:hover{border-color:var(--flame);background:var(--panel);transform:translateX(3px)}
+.qi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line2)}
+.qi svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qc:first-of-type .qi{background:var(--flame);border-color:var(--flame)}
+.qc:first-of-type .qi svg{stroke:var(--flame-ink)}
+.qc b{display:block;font-weight:500;font-size:17px}
+.qc small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.qa{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2}
+.qc:hover .qa{stroke:var(--flame)}
 
 /* chapter map */
 .map{padding:clamp(48px,6vw,72px) 0;border-bottom:1px solid var(--line)}
@@ -133,15 +149,18 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 
 /* 1 process */
 .pfd{padding:20px;overflow-x:auto}
-.pfd svg{display:block;width:100%;min-width:860px;height:auto}
+.pfd svg{display:block;width:100%;height:auto}
 .pfd .blk{cursor:pointer}
 .pfd .blk rect{fill:var(--panel);stroke:var(--line2);stroke-width:1.2;transition:fill .2s,stroke .2s}
 .pfd .blk:hover rect{stroke:var(--accent)}
 .pfd .blk.on rect{fill:var(--flame);stroke:var(--flame)}
 .pfd .blk.on text{fill:var(--flame-ink)}
 .pfd .blk:focus-visible rect{stroke:var(--ink);stroke-width:2.5}
-.pfd text{font:500 12.5px "Sora",sans-serif;fill:var(--ink)}
-.pfd .lbl{font-size:11.5px;fill:var(--mute)}
+.pfd text{font:500 15px "Sora",sans-serif;fill:var(--ink)}
+.pfd .sub{font-size:12.5px;font-weight:400;fill:var(--mute)}
+.pfd .num{font-size:11.5px;font-weight:600;fill:var(--accent)}
+.pfd .blk.on .sub,.pfd .blk.on .num{fill:var(--flame-ink)}
+.pfd .lbl{font-size:12.5px;font-weight:400;fill:var(--mute)}
 .pfd .arrow{stroke:var(--mute);stroke-width:1.4;fill:none}
 .pfd .gas{stroke:var(--flame);stroke-dasharray:5 4}
 .stat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:20px;padding:clamp(22px,3vw,32px)}
@@ -208,7 +227,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 .key b{font-weight:600;margin-right:6px}
 
 /* 5 grades */
-.gwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.gwrap{display:grid;grid-template-columns:1fr;gap:16px}
 .chart{padding:16px}
 .chart svg{display:block;width:100%;height:auto}
 .chart text{font:12px "Sora",sans-serif;fill:var(--mute)}
@@ -219,7 +238,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 .legend .chip[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--line2)}
 .legend .chip[aria-pressed=false]{opacity:.4}
 .legend .chip i{width:9px;height:9px;border-radius:50%;margin-right:8px;display:inline-block}
-.gtab{max-height:540px;overflow:auto}
+.gtab{max-height:420px;overflow:auto}
 .gtab tr{cursor:pointer}
 .gtab tr.on td{background:var(--red-soft);color:var(--ink)}
 .gtab td,.gtab th{padding-left:14px;padding-right:10px}
@@ -251,13 +270,13 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 @media(max-width:700px){.ti summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ti .area{grid-column:1/-1}.ti .body{grid-template-columns:1fr;padding-left:20px}}
 
 /* 7 shift toolkit */
-.tk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
-.tk-list{display:grid;gap:4px;position:sticky;top:96px}
-.tk-tab{display:grid;gap:2px;text-align:left;background:none;border:1px solid transparent;border-radius:12px;padding:10px 14px;cursor:pointer;font-family:inherit;color:var(--ink2);transition:background .15s,border-color .15s}
+.tk{display:grid;grid-template-columns:1fr;gap:16px}
+.tk-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tk-tab{display:grid;gap:2px;align-content:start;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-family:inherit;color:var(--ink2);transition:background .15s,border-color .15s}
 .tk-tab b{font-weight:500;font-size:15px;color:var(--ink)}
 .tk-tab span{font-size:12.5px;color:var(--mute);line-height:1.35}
 .tk-tab:hover{background:var(--bg2)}
-.tk-tab[aria-pressed=true]{background:var(--panel);border-color:var(--line2);box-shadow:inset 3px 0 0 var(--flame)}
+.tk-tab[aria-pressed=true]{background:var(--panel);border-color:var(--flame);box-shadow:inset 0 0 0 1px var(--flame)}
 .tk-panel{padding:clamp(20px,2.6vw,30px)}
 .tk-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
 .tk-head h3{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
@@ -271,7 +290,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
 .tk-field input{width:100%;min-height:46px;border-radius:10px;padding-right:118px;font-variant-numeric:tabular-nums;font-size:15.5px}
 .tk-field em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--mute);pointer-events:none;max-width:104px;text-align:right;line-height:1.2}
 .tk-in select{min-height:46px;border-radius:10px;width:100%}
-.tk-out{display:grid;gap:10px;position:sticky;top:96px}
+.tk-out{display:grid;gap:10px;position:sticky;top:96px;align-self:start}
 .tk-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
 .tk-r span{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .tk-r b{font:500 26px "Sora",sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -352,7 +371,7 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
       </div>
       <div class="meta"><span>By <b>Faiz M.</b></span><span>Edition <b>2.0</b></span><span>Reviewed <b>December 2026</b></span><span><b>18</b> sources</span></div>
     </div>
-    <figure class="plate"><img src="holo-reactor.jpg" alt="3D model of a furnace black reactor, shown as a wireframe" width="1200" height="760"><figcaption><span>Furnace reactor, 3D model</span><span>Illustrative</span></figcaption></figure>
+    <div class="quick" aria-label="Most used"><p class="qh">Most used</p><a class="qc" href="#calc"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg></span><span><b>Shift toolkit</b><small>9 calculators for daily checks</small></span><svg class="qa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="qc" href="#trouble"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><b>Troubleshooting</b><small>16 symptoms, causes and first checks</small></span><svg class="qa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="qc" href="#equipment"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5h6l2 5h4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></span><span><b>Equipment in 3D</b><small>Reactor and dryer, part by part</small></span><svg class="qa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="qc" href="#grades"><span class="qi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><circle cx="9" cy="14" r="1.5"/><circle cx="13" cy="10" r="1.5"/><circle cx="17" cy="7" r="1.5"/></svg></span><span><b>ASTM grades</b><small>Iodine and OAN for 24 grades</small></span><svg class="qa" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
@@ -492,8 +511,8 @@ kbd{font:500 12px "Sora",sans-serif;color:var(--ink2);border:1px solid var(--lin
   </div>
 </footer>
 
-<script src="guide.js"></script>
-<script src="toolkit.js"></script>
+<script src="guide.js?v=20261221c"></script>
+<script src="toolkit.js?v=20261221c"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -528,6 +547,6 @@ document.querySelectorAll('.anc').forEach(b=>b.addEventListener('click',async()=
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=20261221c"></script>
 </body>
 </html>

@@ -49,14 +49,19 @@ const ST=[
  {n:"Storage and packing",what:"Dried beads are screened, pass magnets that catch tramp metal, and go to silos, then out as bags, bulk bags or bulk. Every transfer adds attrition.",kv:[["Equipment","Screens, magnets, elevators, silos, packers"],["Quality focus","Fines, grit, metal, pour density"],["Good practice","Gentle handling, first-in first-out"]],lev:["Screen and magnet maintenance","Drop heights and conveying speed","Silo inventory"],watch:["Fines rising between packing and customer","Metal pickup from worn equipment","Pour density, which sets bag filling"],r:[7,9,10]}
 ];
 let cur=0;
-function drawPFD(){const W=140,H=56,Y=50;let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
- ST.forEach((st,i)=>{const x=10+i*137;s+=`<g class="blk${i===cur?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${st.n}"><rect x="${x}" y="${Y}" width="${W-22}" height="${H}" rx="2"/><text x="${x+(W-22)/2}" y="${Y+H/2+5}" text-anchor="middle">${st.n.replace('Storage and packing','Storage, packing').replace('Main bag filter','Main filter')}</text></g>`;
-  if(i<7)s+=`<line class="arrow" x1="${x+W-22}" y1="${Y+H/2}" x2="${x+137}" y2="${Y+H/2}" marker-end="url(#ah)" style="color:var(--mute)"/>`;});
- const xf=10+4*137+59,xd=10+6*137+59,xa=10+3*137+59,xr=10+1*137+59;
- s+=`<path class="arrow gas" d="M${xf} ${Y+H} V190 H${xd} V${Y+H+2}" marker-end="url(#ah)" style="color:var(--red)"/><text class="lbl" x="${(xf+xd)/2}" y="208" text-anchor="middle">Tail gas fuel to dryer, boiler or power</text>`;
- s+=`<path class="arrow" d="M${xa} ${Y} V20 H${xr} V${Y-2}" marker-end="url(#ah)" style="color:var(--mute)"/><text class="lbl" x="${(xa+xr)/2}" y="14" text-anchor="middle">Hot process air</text>`;
- s+=`<text class="lbl" x="${10+2*137+59}" y="${Y+H+22}" text-anchor="middle">Water</text><text class="lbl" x="${10+5*137+59}" y="${Y+H+22}" text-anchor="middle">Water and binder</text><text class="lbl" x="${xr}" y="${Y+H+22}" text-anchor="middle">Fuel, potassium</text>`;
- $('pfd').innerHTML=s;}
+function drawPFD(){const box=$('pfd').parentElement,w=box.clientWidth||900,cols=w<620?2:4,VW=cols===4?960:520,BW=cols===4?196:220,BH=70,M=10,gap=(VW-2*M-cols*BW)/(cols-1),rowH=cols===4?150:112,top=cols===4?46:16,rows=Math.ceil(ST.length/cols),VH=top+(rows-1)*rowH+BH+(cols===4?50:16);
+ const SUB=["Aromatic oil, preheated","Fuel, air, potassium","Water stops the reaction","Heats the process air","Black out, tail gas out","Water and binder","Fired with tail gas","Screen, magnet, silo"];
+ const pos=ST.map((_,i)=>{const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;return{x:M+c*(BW+gap),y:top+r*rowH}});
+ let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+ for(let i=0;i<ST.length-1;i++){const p=pos[i],q=pos[i+1];
+  if(p.y===q.y){const ltr=q.x>p.x;const x1=ltr?p.x+BW:p.x,x2=ltr?q.x-2:q.x+BW+2;s+=`<line class="arrow" x1="${x1}" y1="${p.y+BH/2}" x2="${x2}" y2="${p.y+BH/2}" marker-end="url(#ah)" style="color:var(--mute)"/>`}
+  else s+=`<line class="arrow" x1="${p.x+BW/2}" y1="${p.y+BH}" x2="${q.x+BW/2}" y2="${q.y-2}" marker-end="url(#ah)" style="color:var(--mute)"/>`;}
+ if(cols===4){const a=pos[3],r=pos[1],f=pos[4],d=pos[6];
+  s+=`<path class="arrow" d="M${a.x+BW/2} ${a.y} V${a.y-24} H${r.x+BW/2} V${r.y-2}" marker-end="url(#ah)" style="color:var(--accent)"/><text class="lbl" x="${(a.x+r.x+BW)/2}" y="${a.y-30}" text-anchor="middle">Hot process air back to the reactor</text>`;
+  s+=`<path class="arrow gas" d="M${f.x+BW/2} ${f.y+BH} V${f.y+BH+24} H${d.x+BW/2} V${d.y+BH+2}" marker-end="url(#ah)" style="color:var(--red)"/><text class="lbl" x="${(f.x+d.x+BW)/2}" y="${f.y+BH+42}" text-anchor="middle">Tail gas fuels the dryer, boiler or power</text>`;}
+ ST.forEach((st,i)=>{const p=pos[i];s+=`<g class="blk${i===cur?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="${st.n}"><rect x="${p.x}" y="${p.y}" width="${BW}" height="${BH}" rx="10"/><text class="num" x="${p.x+14}" y="${p.y+22}">${String(i+1).padStart(2,'0')}</text><text x="${p.x+14}" y="${p.y+43}">${st.n}</text><text class="sub" x="${p.x+14}" y="${p.y+60}">${SUB[i]}</text></g>`});
+ const svg=$('pfd');svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);svg.innerHTML=s;}
+let _pw=0;addEventListener('resize',()=>{const w=$('pfd').parentElement.clientWidth;if((w<620)!==(_pw<620)){_pw=w;drawPFD()}});_pw=$('pfd').parentElement.clientWidth;
 function showSt(i){cur=(i+ST.length)%ST.length;const s=ST[cur];drawPFD();
  $('stat').innerHTML=`<div><h3>${cur+1}. ${s.n}</h3><p>${s.what}${s.r.map(ref).join('')}</p><h4>Levers that matter</h4><ul>${s.lev.map(x=>`<li>${x}</li>`).join('')}</ul><h4>What to watch</h4><ul>${s.watch.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pnav"><button class="btn" data-go="-1">Previous unit</button><button class="btn red" data-go="1">Next unit</button></div></div><dl class="kv">${s.kv.map(k=>`<div><dt>${k[0]}</dt><dd>${k[1]}</dd></div>`).join('')}</dl>`;}
 $('pfd').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)showSt(+g.dataset.i)});
@@ -101,7 +106,7 @@ const vis={};Object.keys(SER).forEach(k=>vis[k]=true);let sel="N330";
 $('legend').innerHTML=Object.entries(SER).map(([k,s])=>`<button class="chip" data-k="${k}" aria-pressed="true"><i style="background:${s[0]}"></i>${s[1]}</button>`).join('');
 $('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vis[b.dataset.k]=!vis[b.dataset.k];b.setAttribute('aria-pressed',vis[b.dataset.k]);drawG()});
 const svg=$('gchart');
-function drawG(){const W=Math.max(320,svg.clientWidth||700),H=Math.round(W*.64),L=46,R=14,T=12,B=40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+function drawG(){const W=Math.max(320,svg.clientWidth||700),H=Math.round(W*(W>700?.42:.64)),L=46,R=14,T=12,B=40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const x=v=>L+(v-20)/(170-20)*(W-L-R),y=v=>H-B-(v-55)/(160-55)*(H-T-B);let o='';
  for(let v=40;v<=160;v+=20)o+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="currentColor" opacity=".1"/><text x="${x(v)}" y="${H-B+16}" text-anchor="middle">${v}</text>`;
  for(let v=60;v<=160;v+=20)o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;

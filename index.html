@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261221c">
 </head>
 <body>
 
@@ -288,7 +288,7 @@ document.querySelectorAll('.yr').forEach(y=>y.textContent=new Date().getFullYear
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import {mountHolo} from './holo.js';
+import {mountHolo} from './holo.js?v=20261221c';
 const el=document.getElementById('holo');
 try{window.__holo=mountHolo(el);}catch(e){el.classList.add('nogl')}
 if(!window.__holo)el.classList.add('nogl');

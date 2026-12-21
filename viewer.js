@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {buildReactor,buildDryer} from './models.js';
+import {buildReactor,buildDryer} from './models.js?v=20261221c';
 
 const stage=document.getElementById('viewer');
 if(stage){

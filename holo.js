@@ -4,7 +4,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {buildReactor,buildDryer} from './models.js';
+import {buildReactor,buildDryer} from './models.js?v=20261221c';
 
 const CYAN=new THREE.Color('#9fb6c8'),EMBER=new THREE.Color('#ff7a2f');
 
