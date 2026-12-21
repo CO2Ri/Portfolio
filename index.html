@@ -148,7 +148,11 @@ body>section.hero,body>section.story{background:transparent}
 .job .when{color:var(--accent);font-size:14px;font-weight:500}
 .job .where{color:var(--mute);font-size:14px}
 .job h3{font-size:clamp(22px,2.4vw,28px);margin:6px 0 4px}
-.job .co{color:var(--ink2);margin:0 0 14px}
+.job .co{color:var(--ink2);margin:0}
+.jhead{display:flex;align-items:center;gap:20px;margin-bottom:16px}
+.logo-tile{flex:none;width:132px;height:68px;display:grid;place-items:center;padding:10px 14px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35)}
+.logo-tile img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+@media(max-width:560px){.jhead{flex-direction:column;align-items:flex-start;gap:12px}.logo-tile{width:116px;height:58px}}
 .job ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px}
 .job li{color:var(--ink2);font-size:15px;padding-left:16px;position:relative}
 .job li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--accent)}
@@ -261,8 +265,8 @@ body>section.hero,body>section.story{background:transparent}
 <section class="contact" id="contact">
   <div class="wrap">
     <span class="kicker reveal">CONTACT</span>
-    <h2 class="reveal">Let's talk <span class="hl">carbon black.</span></h2>
-    <p class="lede reveal">Plant performance, process optimisation, commissioning and ramp-up, or comparing notes on a difficult grade. I'm based in Kochi, Kerala, and glad to hear from people across the industry.</p>
+    <h2 class="reveal">Let's talk about your <span class="hl">next challenge.</span></h2>
+    <p class="lede reveal">If your team is growing, commissioning new capacity or looking to lift plant performance, I'd welcome a conversation. Based in Kochi, India, and happy to connect with people anywhere in the industry.</p>
     <div class="btns reveal"><a class="btn primary" href="mailto:zaiffaiz044@gmail.com">Send me an email</a><a class="btn" href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">Message me on LinkedIn</a><a class="btn" href="Faiz-M-Resume-2026.pdf" target="_blank" rel="noopener">Download resume</a></div>
     <p class="quote reveal"><b>Victory belongs to the most tenacious.</b></p>
   </div>
@@ -314,12 +318,12 @@ window.__onHolo=onScroll;onScroll();
 
 /* content */
 const JOBS=[
- {w:"Sep 2023 – present",p:"Kochi, Kerala",t:"Plant Manager",c:"PCBL Chemical (Assistant Manager)",l:["Plant operations: production targets, reliability, capacity utilisation","Process optimisation to cut losses and lift productivity","Cost, energy and utility efficiency","Safety culture, EHS compliance and risk management","Reliability and preventive maintenance with engineering","Leading and developing cross-functional teams"]},
- {w:"Aug 2022 – Sep 2023",p:"Gujarat",t:"Senior Production Executive",c:"Continental Carbon",l:["Ran the plant on Emerson DeltaV DCS to SOP","Start-ups, shutdowns and emergency handling","Monitoring and optimising key parameters","Troubleshooting with maintenance teams","Quality release with the laboratory","Filtration: pulse air, differential and inlet pressure"]},
- {w:"Oct 2020 – Aug 2022",p:"Karnataka",t:"Production Executive",c:"Epsilon Carbon",l:["Erection, commissioning and start-up of a new plant","Prepared PFDs, P&IDs and conceptual layouts","Operated Yokogawa and Emerson DCS","Reactors, dryers, bag filters, scrubbers and blowers","Preventive and shutdown maintenance coordination","Work permits, HSE practice and shift management"]},
- {w:"Jul 2019 – Oct 2020",p:"Ludhiana, Punjab",t:"Process Engineer",c:"Ralson Goodluck Carbon",l:["Reactors, dryers, pelletizers and pulse-jet filters","Adjusted operating conditions for quality and output","Wrote SOPs and trained new team members","Plant start-up and shutdown to the operating manual"]}
+ {g:"pcbl",w:"Sep 2023 – present",p:"Kochi, Kerala",t:"Plant Manager",c:"PCBL Chemical Limited (Assistant Manager)",l:["Plant operations: production targets, reliability, capacity utilisation","Process optimisation to cut losses and lift productivity","Cost, energy and utility efficiency","Safety culture, EHS compliance and risk management","Reliability and preventive maintenance with engineering","Leading and developing cross-functional teams"]},
+ {g:"continental",w:"Aug 2022 – Sep 2023",p:"Gujarat",t:"Senior Production Executive",c:"Continental Carbon",l:["Ran the plant on Emerson DeltaV DCS to SOP","Start-ups, shutdowns and emergency handling","Monitoring and optimising key parameters","Troubleshooting with maintenance teams","Quality release with the laboratory","Filtration: pulse air, differential and inlet pressure"]},
+ {g:"epsilon",w:"Oct 2020 – Aug 2022",p:"Karnataka",t:"Production Executive",c:"Epsilon Carbon",l:["Erection, commissioning and start-up of a new plant","Prepared PFDs, P&IDs and conceptual layouts","Operated Yokogawa and Emerson DCS","Reactors, dryers, bag filters, scrubbers and blowers","Preventive and shutdown maintenance coordination","Work permits, HSE practice and shift management"]},
+ {g:"ralson",w:"Jul 2019 – Oct 2020",p:"Ludhiana, Punjab",t:"Process Engineer",c:"Ralson Goodluck Carbon",l:["Reactors, dryers, pelletizers and pulse-jet filters","Adjusted operating conditions for quality and output","Wrote SOPs and trained new team members","Plant start-up and shutdown to the operating manual"]}
 ];
-$('jobs').innerHTML=JOBS.map((j,i)=>`<article class="job reveal${i?' d1':''}"><div class="top"><span class="when">${j.w}</span><span class="where">${j.p}</span></div><h3>${j.t}</h3><p class="co">${j.c}</p><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('jobs').innerHTML=JOBS.map((j,i)=>`<article class="job reveal${i?' d1':''}"><div class="jhead"><span class="logo-tile"><img src="logo-${j.g}.png" alt="${j.c.replace(/ \(.*/,'')} logo" loading="lazy"></span><div><div class="top"><span class="when">${j.w}</span><span class="where">${j.p}</span></div><h3>${j.t}</h3><p class="co">${j.c}</p></div></div><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const IC={
  ops:'<path d="M4 20h16M6 20V10l4-3v13M14 20V6l4-2v16"/><path d="M8 12h0M16 9h0"/>',
  build:'<path d="M3 21h18M5 21V9h6v12M13 21V4l6 3v14"/><path d="M7 12h2M7 15h2M15 9h2M15 12h2M15 15h2"/>',
