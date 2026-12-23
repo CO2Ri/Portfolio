@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P&amp;ID Graph | Faiz M.</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="description" content="An open-source Claude Skill by Faiz M. that turns carbon black plant P&IDs into a knowledge graph for AI troubleshooting. Try the live demo on an example drawing, then download the skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261221c">
+<style>
+.phero{padding:calc(72px + clamp(44px,6vw,80px)) 0 clamp(48px,6vw,80px);border-bottom:1px solid var(--line);position:relative;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+.phero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 30% 40%,var(--bg) 30%,rgba(14,15,17,.86) 60%,rgba(14,15,17,.6));pointer-events:none}
+.phero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.crumb{font-size:14px;color:var(--mute);margin:0 0 22px}.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--ink)}
+.phero h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-.035em}
+.phero h1 span{display:block;color:var(--accent)}
+.phero .sub{color:var(--ink2);font-size:clamp(17px,1.5vw,19px);max-width:52ch;margin:20px 0 30px}
+.badges{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:var(--mute)}
+.badges span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--flame);margin-right:8px;vertical-align:1px}
+.vid{border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:#0a0b0d;box-shadow:0 30px 60px rgba(0,0,0,.45);max-width:460px;justify-self:end;width:100%}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:4/5}
+@media(max-width:860px){.phero .wrap{grid-template-columns:1fr}.vid{justify-self:start}}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 360px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:var(--bg2)}
+.stage{position:relative;background:#0d0f12;border-right:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.vtog{position:absolute;top:14px;left:14px;display:flex;background:rgba(20,22,26,.94);border:1px solid var(--line2);border-radius:12px;padding:3px}
+.vtog button{border:0;background:none;color:var(--ink2);font:500 14px Sora,sans-serif;padding:0 14px;min-height:38px;border-radius:9px;cursor:pointer}
+.vtog button[aria-pressed=true]{background:var(--flame);color:var(--flame-ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.key s{display:inline-block;width:26px;border-top:2px solid #8fa3b3;margin-right:6px;vertical-align:3px;text-decoration:none}
+.side{display:flex;flex-direction:column;min-height:0}
+.side h3{font-size:16px;margin:0 0 12px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.asks{padding:20px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ask{text-align:left;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:400 15px/1.35 Sora,sans-serif;padding:11px 14px;border-radius:12px;cursor:pointer;min-height:44px}
+.ask:hover{border-color:var(--ink2)}
+.ask[aria-pressed=true]{border-color:var(--flame);background:#24150c}
+.out{padding:20px;flex:1;overflow:auto}
+.out .tagname{font-size:24px;font-weight:600;color:var(--ink);margin:0 0 2px}
+.out .what{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ansr{font-size:16px;color:var(--ink);line-height:1.55;margin:0 0 14px}
+.cmd{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8f9aa5;background:#0d0f12;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre}
+.conn{list-style:none;margin:0;padding:0;font-size:14px}
+.conn li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}
+.conn em{font-style:normal;color:var(--mute)}
+.conn button{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.scrollbox{overflow-x:auto}
+@media(max-width:700px){.scrollbox svg{min-width:720px}}
+@media(max-width:960px){.demo{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--line)}}
+#pg .ln{stroke:#a9bccb;stroke-width:3;fill:none}#pg .th{stroke:#a9bccb;stroke-width:2;fill:none}
+#pg .sig{stroke:#7f909e;stroke-width:2;fill:none;stroke-dasharray:10 8}#pg .eq{stroke:#a9bccb;stroke-width:3.5;fill:#0d0f12}
+#pg .t{fill:#c9d3db;font:500 22px Sora,sans-serif}#pg .ts{fill:#8b97a3;font:400 17px Sora,sans-serif}#pg .tag{fill:#dfe6ec;font:600 19px Sora,sans-serif;text-anchor:middle}#pg .big{fill:#dfe6ec;font:600 26px Sora,sans-serif}
+#pg .node{cursor:pointer}
+#pg text.lb{fill:#c9d3db;font:500 15px Sora,sans-serif;pointer-events:none}
+
+/* steps, outputs, checks, install */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{border:1px solid var(--line2);border-radius:18px;padding:22px;background:var(--panel);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--flame);color:var(--flame-ink);font-weight:600;margin-bottom:16px}
+.steps h3{margin-bottom:8px}.steps p{color:var(--ink2);font-size:15px;margin:0}
+.steps code{font-size:13px;color:var(--accent)}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.outs div{border:1px solid var(--line2);border-radius:18px;padding:22px 24px;background:var(--panel)}
+.outs h3{margin-bottom:6px}.outs p{color:var(--ink2);font-size:15px;margin:0}
+.outs code{font-size:13px;color:var(--mute)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.checks li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--flame)}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.inst>div{border:1px solid var(--line2);border-radius:18px;padding:24px;background:var(--panel)}
+.inst h3{margin-bottom:10px}.inst p{color:var(--ink2);font-size:15px}
+.code{position:relative}
+.code pre{margin:0;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9d3db;background:#0d0f12;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto}
+.code button{position:absolute;top:8px;right:8px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);font:500 13px Sora,sans-serif;cursor:pointer}
+.note{border-left:3px solid var(--flame);padding:14px 18px;background:var(--panel);border-radius:0 12px 12px 0;color:var(--ink2);max-width:80ch}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.outs,.checks,.inst{grid-template-columns:1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr solid">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="mk" viewBox="0 0 36 36" aria-hidden="true"><path class="hx" d="M18 2.5 31.4 10.25v15.5L18 33.5 4.6 25.75v-15.5z"/><g class="ag"><circle cx="13.4" cy="20.2" r="4.3"/><circle cx="19" cy="15.8" r="4.7"/><circle cx="23.6" cy="21.4" r="3.7"/><circle cx="17.6" cy="24.8" r="3.3"/></g><circle class="em" cx="25" cy="11.6" r="1.7"/></svg><span class="tx"><b>Faiz M.</b><small>Making carbon black plants safer and more efficient</small></span></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="guide.html">ProductionGPT</a></li>
+        <li><a href="plants.html">Carbon Black Plants</a></li>
+        <li><a href="pidgraph.html" aria-current="page">P&amp;ID Graph</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="phero">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="index.html">Faiz M.</a> / P&amp;ID Graph</p>
+      <h1>Carbon black P&amp;IDs, <span>as a knowledge graph</span></h1>
+      <p class="sub">An open-source Claude Skill that reads plant P&amp;IDs, digital or scanned, and maps how equipment connects, where every instrument measures, how each control loop works and which interlock trips which valve. That is the plant context an AI troubleshooting assistant is missing.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/CO2Ri/carbon-black-pid-knowledge-graph" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn" href="carbon-black-pid-knowledge-graph.skill" download>Download the skill</a>
+        <a class="btn" href="#demo">Try the live demo</a>
+      </div>
+      <div class="badges"><span>Free, MIT licence</span><span>Digital and scanned drawings</span><span>Built for carbon black</span></div>
+    </div>
+    <div class="vid"><video src="pidgraph-demo.mp4" poster="pidgraph-poster.jpg" autoplay muted loop playsinline aria-label="39-second demo: Claude reads a P&amp;ID tile by tile, builds the knowledge graph and answers questions"></video></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <span class="kicker">LIVE DEMO</span>
+    <h2>Ask the example graph</h2>
+    <p class="lede">This graph was built by the skill from an illustrative reactor feed P&amp;ID (CB-PID-101). Pick a question, or tap any node to see what it connects to. Switch to the drawing to see where each item came from.</p>
+    <div class="demo">
+      <div class="stage">
+        <div class="scrollbox"><svg id="pg" viewBox="0 0 1000 640" role="img" aria-label="Knowledge graph of the example reactor feed P&amp;ID">
+          <defs>
+            <marker id="ar" viewBox="0 -4 8 8" refX="7" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,-4L8,0L0,4" fill="#8fa3b3"/></marker>
+            <filter id="glow" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="900"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g id="sheet" transform="translate(0,7.5) scale(0.3125)" opacity="0"></g>
+          <g id="gE"></g><g id="gH"></g><g id="gN"></g><g id="gL"></g>
+        </svg></div>
+        <div class="vtog" role="group" aria-label="View"><button id="vGraph" aria-pressed="true">Graph</button><button id="vDraw" aria-pressed="false">Drawing</button></div>
+        <div class="key"><span><i style="background:#ff7a2f"></i>equipment</span><span><i style="background:#5ec8e5"></i>instrument</span><span><i style="background:#f2c14e"></i>valve</span><span><i style="background:#ff5a5a"></i>interlock</span><span><s></s>flow</span><span><s style="border-top:2px dashed #f2c14e"></s>signal</span><span><s style="border-top:2px dotted #5ec8e5"></s>measures</span></div>
+      </div>
+      <div class="side">
+        <div class="asks"><h3>Ask the graph</h3><div id="asks" style="display:flex;flex-direction:column;gap:8px"></div></div>
+        <div class="out" id="out" aria-live="polite"><p class="hint">Pick a question above, or tap a node in the graph.</p></div>
+      </div>
+    </div>
+    <p class="small mute" style="margin-top:14px">Illustrative example made for training, not a real plant. Answers are computed in your browser from the same graph.json the skill produces.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">HOW IT WORKS</span>
+    <h2>From a drawing to a graph in four steps</h2>
+    <p class="lede">Claude does the reading. Python does the bookkeeping and the checks, so the result is consistent and every uncertain item is flagged for review.</p>
+    <ol class="steps">
+      <li><h3>Prepare</h3><p>Pages are rendered, scans are straightened and cleaned, and each sheet is cut into overlapping tiles. <code>prepare.py</code></p></li>
+      <li><h3>Read</h3><p>Claude reads each tile and records equipment, lines, instruments, signals, loops and interlocks, with a confidence for each.</p></li>
+      <li><h3>Build</h3><p>Sheets are merged, loops are inferred, and the graph is checked against carbon black design rules. <code>build_graph.py</code></p></li>
+      <li><h3>Ask</h3><p>Trace upstream and downstream, find loops and trips, or query the database. <code>query.py</code></p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">WHAT YOU GET</span>
+    <h2>Four outputs from every drawing set</h2>
+    <div class="outs" style="margin-top:36px">
+      <div><h3>Plant summary</h3><p>Equipment, process routes, control loops and interlocks in plain language, ready to give an AI assistant as context. <code>summary.md</code></p></div>
+      <div><h3>Graph and database</h3><p>Every node and connection as JSON and SQLite, for code, dashboards or your own assistant. <code>graph.json · graph.sqlite</code></p></div>
+      <div><h3>QA report</h3><p>What an engineer should review, most important first: unclear tags, missing links, tags on the drawing that were not captured. <code>qa_report.md</code></p></div>
+      <div><h3>Graph viewer</h3><p>An interactive page to explore the graph and click through connections. <code>graph.html</code></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <span class="kicker">BUILT FOR CARBON BLACK</span>
+    <h2>It knows what a furnace black plant should have</h2>
+    <p class="lede">After the graph is built, the skill checks it against the design of a carbon black plant and reports what passes and what is missing.</p>
+    <ul class="checks">
+      <li>Feedstock oil, combustion air, fuel and quench inlets on every reactor</li>
+      <li>Oil-to-air ratio control, the loop that sets the grade</li>
+      <li>Shutdown valves on the reactor feeds, tripped by the burner management system</li>
+      <li>A quench temperature loop on the reactor outlet</li>
+      <li>Check valves on parallel feedstock pumps</li>
+      <li>A strainer upstream of the feedstock pump</li>
+      <li>Differential pressure across the bag filter</li>
+      <li>Temperature measurement on the dryer</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">INSTALL</span>
+    <h2>Use it with your own P&amp;IDs</h2>
+    <div class="inst" style="margin-top:36px">
+      <div><h3>Claude (web or desktop)</h3><p>Download the skill and add it under Settings → Capabilities → Skills, where your plan allows. Then attach your drawings and ask Claude to build a knowledge graph from them.</p>
+        <a class="btn primary" href="carbon-black-pid-knowledge-graph.skill" download>Download the skill</a></div>
+      <div><h3>Claude Code</h3><p>Clone the repository into your skills folder and install the three Python packages.</p>
+        <div class="code"><pre id="c1">git clone https://github.com/CO2Ri/carbon-black-pid-knowledge-graph \
+  ~/.claude/skills/carbon-black-pid-knowledge-graph
+pip install pymupdf pillow numpy</pre><button data-copy="c1">Copy</button></div></div>
+    </div>
+    <p class="note" style="margin-top:28px">P&amp;IDs show how a plant was designed, not always how it runs today. Loops in manual, bypasses and changes since the drawing was issued are not in the graph. Treat it as a starting point that still needs an engineer's review, especially with poor scans.</p>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Faiz M.</h4><p>Chemical Engineer and Carbon Black Production Specialist</p></div>
+      <div><h4>Site</h4><ul><li><a href="index.html">Profile</a></li><li><a href="guide.html">ProductionGPT</a></li><li><a href="plants.html">Carbon Black Plants</a></li><li><a href="pidgraph.html">P&amp;ID Graph</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/faiz123zaif/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/CO2Ri/carbon-black-pid-knowledge-graph" target="_blank" rel="noopener">GitHub</a></li></ul></div>
+    </div>
+    <div class="base"><span>© <span class="yr">2026</span> Faiz M. All rights reserved.</span><span>Example drawing is illustrative.</span></div>
+  </div>
+</footer>
+
+<script src="pidgraph-data.js?v=20261223"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const mb=$('menuBtn');mb.addEventListener('click',()=>{const o=$('nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+
+const G=window.PG,D=window.PG_D,P=window.PG_P,DESC=window.PG_DESC,SHORT=window.PG_SHORT;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={equipment:'#ff7a2f',instrument:'#5ec8e5',valve:'#f2c14e',connector:'#a9bccb',interlock:'#ff5a5a'};
+const ES={FLOWS_TO:{stroke:'#8fa3b3','stroke-width':2.2},SIGNAL:{stroke:'#f2c14e','stroke-width':1.6,'stroke-dasharray':'6 5'},MEASURES:{stroke:'#5ec8e5','stroke-width':1.6,'stroke-dasharray':'2 5'},TRIPS:{stroke:'#ff5a5a','stroke-width':1.8,'stroke-dasharray':'6 5'}};
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+$('sheet').innerHTML=window.PG_SHEET;
+const N=G.nodes.map(n=>({...n,d:D[n.id],g:P[n.id]})),byId=Object.fromEntries(N.map(n=>[n.id,n]));
+const tagged=n=>!/^(MV|CHK|ST)-/.test(n.id),R=n=>n.kind==='equipment'?11:n.kind==='valve'?6.5:7;
+const name=id=>SHORT[id]||id;
+const E=G.edges.map(e=>{const el=mk('line',{...ES[e.r],'stroke-linecap':'round'},$('gE'));if(e.r==='FLOWS_TO')el.setAttribute('marker-end','url(#ar)');return {...e,el}});
+N.forEach(n=>{
+  n.grp=mk('g',{class:'node',tabindex:0,role:'button','aria-label':`${name(n.id)}: ${DESC[n.id]||n.kind}`},$('gN'));
+  mk('circle',{r:16,fill:'transparent'},n.grp);
+  n.shape=n.kind==='connector'?mk('circle',{r:R(n),fill:'#0d0f12',stroke:COL.connector,'stroke-width':2,'stroke-dasharray':'3 3'},n.grp)
+    :n.kind==='valve'?mk('rect',{x:-R(n),y:-R(n),width:R(n)*2,height:R(n)*2,fill:COL.valve,transform:'rotate(45)'},n.grp):mk('circle',{r:R(n),fill:COL[n.kind]},n.grp);
+  n.ring=mk('circle',{r:R(n)+7,fill:'none','stroke-width':2.5,opacity:0},n.grp);
+  if(tagged(n)){n.lab=mk('text',{class:'lb'},$('gL'));n.lab.textContent=name(n.id)}
+  const go=()=>showNode(n.id);n.grp.addEventListener('click',go);n.grp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+let mode=0,cur=0,anim=null; // 0 graph, 1 drawing
+const pos=(n,m)=>{const s=[n.d[0]*.3125,n.d[1]*.3125+7.5];return [s[0]+(n.g[0]-s[0])*(1-m),s[1]+(n.g[1]-s[1])*(1-m)]};
+function place(m){
+  N.forEach(n=>{const [x,y]=pos(n,m);n.x=x;n.y=y;n.grp.setAttribute('transform',`translate(${x},${y})`);
+    if(n.lab){const side=n.g[2],r=R(n)+6;let lx=x+r,ly=y+5,an='start';
+      if(side==='t'){lx=x;ly=y-r-3;an='middle'}else if(side==='b'){lx=x;ly=y+r+13;an='middle'}else if(side==='l'){lx=x-r;an='end'}else if(side==='bl'){lx=x-r;ly=y+r+10;an='end'}else if(side==='br'){lx=x+r-2;ly=y+r+10}
+      n.lab.setAttribute('x',lx);n.lab.setAttribute('y',ly);n.lab.setAttribute('text-anchor',an);n.lab.style.opacity=1-m}});
+  E.forEach(e=>{const a=byId[e.f],b=byId[e.t],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ra=R(a)+2,rb=R(b)+(e.r==='FLOWS_TO'?5:2);
+    e.el.setAttribute('x1',a.x+dx/L*ra);e.el.setAttribute('y1',a.y+dy/L*ra);e.el.setAttribute('x2',b.x-dx/L*rb);e.el.setAttribute('y2',b.y-dy/L*rb)});
+  $('gE').style.opacity=1-m;$('gH').style.opacity=1-m*.6;$('sheet').setAttribute('opacity',m);
+  hl.forEach(h=>{const a=byId[h.f],b=byId[h.t];h.el.setAttribute('x1',a.x);h.el.setAttribute('y1',a.y);h.el.setAttribute('x2',b.x);h.el.setAttribute('y2',b.y)});
+}
+function setMode(m){$('vGraph').setAttribute('aria-pressed',m===0);$('vDraw').setAttribute('aria-pressed',m===1);
+  const from=cur,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:700;cancelAnimationFrame(anim);
+  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k*k*(3-2*k);cur=from+(m-from)*e;place(cur);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);mode=m}
+$('vGraph').onclick=()=>setMode(0);$('vDraw').onclick=()=>setMode(1);
+
+// highlighting
+let hl=[];
+function highlight(nodes,edges,col){
+  $('gH').innerHTML='';hl=edges.map(([f,t])=>({f,t,el:mk('line',{stroke:col,'stroke-width':6,'stroke-linecap':'round',filter:'url(#glow)',opacity:.95},$('gH'))}));
+  const on=new Set(nodes),eon=new Set(edges.map(x=>x.join('>')));
+  N.forEach(n=>{const a=!nodes.length||on.has(n.id);n.grp.style.opacity=a?1:.18;if(n.lab)n.lab.style.fill=a?'#fff':'#5a636d';n.ring.setAttribute('opacity',nodes.length&&on.has(n.id)?1:0);n.ring.setAttribute('stroke',col)});
+  E.forEach(e=>{e.el.style.opacity=!nodes.length||eon.has(e.f+'>'+e.t)?1:.12});place(cur);
+  const sb=document.querySelector('.scrollbox');if(nodes.length&&sb.scrollWidth>sb.clientWidth){const k=sb.scrollWidth/1000,mx=nodes.reduce((s,id)=>s+byId[id].g[0],0)/nodes.length;sb.scrollTo({left:mx*k-sb.clientWidth/2,behavior:'smooth'})}
+}
+// graph queries, same logic as scripts/query.py
+const out=id=>E.filter(e=>e.f===id),inc=id=>E.filter(e=>e.t===id);
+function downstream(s){const media={};E.forEach(e=>{if(e.r==='FLOWS_TO'&&e.m)(media[e.t]=media[e.t]||new Set()).add(e.m)});
+  const seen=new Set([s]),path=[],q=[[s,null]];while(q.length){const [x,m]=q.shift();let nx=out(x).filter(e=>e.r==='FLOWS_TO');const same=nx.filter(e=>m&&e.m===m);
+    if(same.length)nx=same;else if(m){const others=new Set([...(media[x]||[])].filter(v=>v!==m));nx=nx.filter(e=>!others.has(e.m))}
+    for(const e of nx){path.push([e.f,e.t]);if(!seen.has(e.t)){seen.add(e.t);q.push([e.t,e.m||m])}}}return {nodes:[...seen],edges:path}}
+const loopOf=id=>G.loops.filter(l=>[l.c,...l.m,...l.f].includes(id));
+const QS=[
+ {q:'What controls the oil flow?',col:'#f2c14e',run(){const l=loopOf('FV-101')[0];return {nodes:[l.c,...l.m,...l.f],edges:[...l.m.map(m=>[m,l.c]),...l.f.map(f=>[l.c,f])],
+   a:`${l.c}, a ratio controller in the DCS. It reads ${l.m.join(' and ')}, keeps the oil in ratio with the combustion air and moves ${l.f.join(', ')}.`,c:'python query.py graph.json loop FV-101'}}},
+ {q:"What's downstream of T-101?",col:'#6fb6ff',run(){const r=downstream('T-101');const eq=r.nodes.filter(id=>byId[id].kind==='equipment'&&id!=='T-101');
+   return {...r,a:`Feedstock oil goes through strainer S-101, pump P-101A or P-101B, preheater E-101, control valve FV-101 and shutdown valve XV-101 into reactor ${eq[eq.length-1]}, then leaves as smoke to the air preheater and bag filter.`,c:'python query.py graph.json downstream T-101'}}},
+ {q:'What can cut the oil to the reactor?',col:'#ff5a5a',run(){const it=G.interlocks.find(i=>i.acts.includes('XV-101'));return {nodes:[it.tag,'XV-101','R-101'],edges:[[it.tag,'XV-101'],['XV-101','R-101']],
+   a:`XV-101, tripped by interlock ${it.tag} in the burner management system. The trip causes are not on this drawing, so the QA report flags them for review.`,c:'python query.py graph.json trips XV-101'}}},
+ {q:'What feeds the reactor R-101?',col:'#ff7a2f',run(){const ins=inc('R-101').filter(e=>e.r==='FLOWS_TO');return {nodes:['R-101',...ins.map(e=>e.f)],edges:ins.map(e=>[e.f,e.t]),
+   a:`Four streams: ${ins.map(e=>`${e.m} through ${e.f}`).join(', ')}.`,c:'python query.py graph.json upstream R-101'}}},
+ {q:'How is the quench controlled?',col:'#f2c14e',run(){const l=loopOf('TIC-301')[0];return {nodes:[l.c,...l.m,...l.f,'R-101'],edges:[...l.m.map(m=>[m,l.c]),...l.f.map(f=>[l.c,f]),['TT-301','R-101']],
+   a:`${l.c} reads ${l.m.join(', ')} at the reactor outlet after the quench, and moves ${l.f.join(', ')} on the quench water to hold the outlet temperature.`,c:'python query.py graph.json loop TIC-301'}}}
+];
+$('asks').innerHTML=QS.map((x,i)=>`<button class="ask" data-q="${i}" aria-pressed="false">${esc(x.q)}</button>`).join('');
+$('asks').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const Q=QS[+b.dataset.q],r=Q.run();
+  document.querySelectorAll('.ask').forEach(x=>x.setAttribute('aria-pressed',x===b));if(mode)setMode(0);highlight(r.nodes,r.edges,Q.col);
+  $('out').innerHTML=`<p class="what">Answer</p><p class="ansr">${esc(r.a)}</p><div class="cmd">$ ${esc(r.c)}</div>`});
+function showNode(id){const n=byId[id];document.querySelectorAll('.ask').forEach(x=>x.setAttribute('aria-pressed','false'));
+  const es=E.filter(e=>e.f===id||e.t===id);highlight([id,...es.map(e=>e.f===id?e.t:e.f)],es.map(e=>[e.f,e.t]),COL[n.kind]||'#fff');
+  const rel={FLOWS_TO:['flows to','fed from'],MEASURES:['measures','measured by'],SIGNAL:['signal to','signal from'],TRIPS:['trips','tripped by']};
+  const loops=loopOf(id);
+  $('out').innerHTML=`<p class="tagname">${esc(name(id))}</p><p class="what">${esc(DESC[id]||n.kind)}${n.service?' · '+esc(n.service):''}</p>
+   <ul class="conn">${es.map(e=>{const o=e.f===id?e.t:e.f,lab=rel[e.r][e.f===id?0:1];return `<li><span>${lab} <button data-n="${esc(o)}">${esc(name(o))}</button></span><em>${esc(e.m||e.at||'')}</em></li>`}).join('')}</ul>
+   ${loops.map(l=>`<p class="ansr" style="margin-top:14px">Loop: ${esc(l.c)} reads ${esc(l.m.join(', '))} and moves ${esc(l.f.join(', '))}.${l.p?' '+esc(l.p[0].toUpperCase()+l.p.slice(1))+'.':''}</p>`).join('')}
+   <div class="cmd" style="margin-top:12px">$ python query.py graph.json node ${esc(id)}</div>`}
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)showNode(b.dataset.n)});
+place(0);
+}
+</script>
+</body>
+</html>
