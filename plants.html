@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carbon Black Plants</title>
-<meta name="claude:search" content="An interactive world map of carbon black plants, coloured by production route: oil furnace, thermal, acetylene, gas and lamp black, plasma and recovered carbon black. Filter by route, producer and grade, search by city, and click a plant for details. Each route has a panel with its definition, limiting factors and the countries that make carbon black but not by that route. Dark steel and flame colours.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="claude:search" content="An interactive world map of carbon black plants. Dots are coloured by production route and can be sized by published capacity; countries can be shaded by plant count. Click a plant for its specs, company website and nearby plants, open a producer profile, browse a sortable list of all plants, compare producers, and filter by route, producer, grade, capacity and ISCC PLUS certification. Dark steel and flame colours.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0f11;--panel:#15171a;--line:#262a30;--steel:#a9bccb;--ink:#e9edf0;--mute:#8b96a1;--flame:#ff7a2f;--sea:#0b0c0e;--land:#252a31;--border:#2c323a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--flame);outline-offset:2px}
 a{color:var(--flame)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -20,248 +19,403 @@ a{color:var(--flame)}
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:330px minmax(0,1fr);height:100vh}
-aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:22px 20px 18px;display:flex;flex-direction:column;gap:20px}
+.app{display:grid;grid-template-columns:320px minmax(0,1fr);height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:20px 18px 16px;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--steel);font-size:13px}
-.brand i{width:26px;height:26px;border-radius:7px;background:var(--flame);display:grid;place-items:center;font-style:normal;color:#1f0c00;font-weight:700;font-size:13px}
-h1{font-size:30px;line-height:1.05;margin:6px 0 6px;font-weight:600;letter-spacing:-.01em}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--flame);display:grid;place-items:center;font-style:normal;color:#1f0c00;font-weight:700;font-size:12px}
+h1{font-size:32px;line-height:1.05;margin:6px 0;font-weight:600;letter-spacing:-.01em}
 .sub{color:var(--mute);font-size:13.5px;margin:0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-size:24px;font-weight:600;line-height:1.1}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.stat b{display:block;font-size:22px;font-weight:600;line-height:1.15}
 .stat span{color:var(--mute);font-size:12.5px}
 h2{font-size:13.5px;font-weight:600;color:var(--steel);margin:0 0 8px}
 .paths{display:flex;flex-direction:column;gap:6px}
-.path{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;text-align:left;min-height:44px}
+.path{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:left;min-height:44px}
 .path .dot{width:12px;height:12px;border-radius:50%}
 .path small{display:block;color:var(--mute);font-size:12px}
-.path[aria-pressed=false]{opacity:.45}
-.path.sel{border-color:var(--flame)}
-.sw{width:34px;height:20px;border-radius:20px;background:var(--line);position:relative}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--mute);transition:.15s}
-.path[aria-pressed=true] .sw{background:#3a2416}.path[aria-pressed=true] .sw::after{left:17px;background:var(--flame)}
+.path.off{opacity:.45}.path.sel{border-color:var(--flame)}
+.sw{width:40px;height:24px;border-radius:20px;background:var(--line);position:relative;border:0;padding:0;cursor:pointer}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:.15s}
+.sw[aria-pressed=true]{background:#3a2416}.sw[aria-pressed=true]::after{left:20px;background:var(--flame)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--border);background:transparent;border-radius:20px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:34px}
+.chip{border:1px solid var(--border);background:transparent;border-radius:20px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:36px}
 .chip[aria-pressed=true]{background:var(--flame);border-color:var(--flame);color:#1f0c00}
 .search{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px}
+.check{display:flex;align-items:center;gap:10px;font-size:13.5px;min-height:36px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--flame)}
+.reset{background:none;border:1px solid var(--border);border-radius:10px;padding:8px;cursor:pointer;font-size:13px;color:var(--steel);min-height:40px}
 .foot{margin-top:auto;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
 </style>
 <div class="app">
-<aside>
+<aside class="side">
   <div>
     <div class="brand"><i>CB</i>ProductionGPT · Faiz M.</div>
     <h1>Carbon Black Plants</h1>
-    <p class="sub" id="subline">Where the world's carbon black is made, and by which route.</p>
+    <p class="sub">Where the world's carbon black is made, by whom and by which route.</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="sPlants"></b><span>Plants</span></div>
     <div class="stat"><b id="sCountries"></b><span>Countries</span></div>
     <div class="stat"><b id="sProducers"></b><span>Producers</span></div>
-    <div class="stat"><b id="sShow"></b><span>Showing</span></div>
+    <div class="stat"><b id="sCap"></b><span>Published kt/yr shown</span></div>
   </div>
   <div><h2>Production routes</h2><div class="paths" id="paths"></div></div>
   <div><h2>Producer</h2><div class="chips" id="producers"></div></div>
   <div><h2>Grades made</h2><div class="chips" id="grades"></div></div>
-  <div><h2>Search</h2><input class="search" id="q" type="search" placeholder="City, country or company" aria-label="Search plants"></div>
-  <div class="foot">City-level locations from company filings, reports and press releases, December 2026. Not exhaustive: China alone has well over a hundred smaller producers. <a href="#sources" id="srcLink">Sources</a> · <a href="index.html">Faiz M.</a> · <a href="guide.html">ProductionGPT</a></div>
+  <div>
+    <h2>Only show</h2>
+    <label class="check"><input type="checkbox" id="fCap">Plants with published capacity</label>
+    <label class="check"><input type="checkbox" id="fIscc">ISCC PLUS certified plants</label>
+  </div>
+  <div><h2>Search</h2><input class="search" id="q" type="search" placeholder="City, country or company" aria-label="Search plants" autocomplete="off"></div>
+  <button class="reset" id="reset" type="button">Clear all filters</button>
+  <div class="foot">City-level locations and published specs from company filings, reports and press releases, December 2026. "Not published" means the company has not made that figure public. Not exhaustive: China alone has well over a hundred smaller producers. <a href="#" data-tab="sources">Sources</a> · <a href="index.html">Faiz M.</a> · <a href="guide.html">ProductionGPT</a></div>
 </aside>
 
 <style>
-main{position:relative;overflow:hidden;background:var(--sea);display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh}
-.mapwrap{position:relative;min-height:0}
+main{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;overflow:hidden;background:var(--sea)}
+.mapwrap{position:relative;min-height:0;overflow:hidden}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #map:active{cursor:grabbing}
-.country{fill:var(--land);stroke:#2a3038;stroke-width:.5}
-.country.has{fill:#343b45}
-.plant{stroke:#0e0f11;cursor:pointer}
-.plant.on{stroke:#fff}
-.view{position:absolute;top:16px;left:16px;background:rgba(21,23,26,.92);border:1px solid var(--line);border-radius:10px;padding:9px 14px}
-.view b{font-size:22px;display:block;line-height:1.1}.view span{font-size:12px;color:var(--mute)}
-.zoom{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(21,23,26,.92);font-size:20px;cursor:pointer}
-.pop{position:absolute;width:260px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.5);display:none;z-index:3}
-.pop .k{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
-.pop .k i{width:9px;height:9px;border-radius:50%}
-.pop h3{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.2}
-.pop p{margin:2px 0 8px;color:var(--steel);font-size:13.5px}
-.pop .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.pop .tags span{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 7px}
-.pop .note{font-size:12.5px;color:var(--mute);margin:0 0 10px}
-.pop a{display:block;text-align:center;background:var(--flame);color:#1f0c00;border-radius:8px;padding:8px;text-decoration:none;font-weight:600;font-size:13.5px}
-.pop .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.country{fill:var(--land);stroke:#2f353d;stroke-width:.5}
+.plant{stroke:#0e0f11;cursor:pointer;transition:opacity .2s}
+.plant.on{stroke:#fff}.plant.dim{opacity:.12}
+.tools{position:absolute;top:14px;left:14px;right:72px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.tools>*{pointer-events:auto}
+.seg{display:flex;flex-wrap:wrap;background:rgba(21,23,26,.94);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--steel);min-height:34px}
+.seg button[aria-pressed=true]{background:#2a1a10;color:#ffc7a6}
+.seg span{font-size:12px;color:var(--mute);padding:8px 4px 0 8px}
+.zoom{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(21,23,26,.94);font-size:20px;cursor:pointer}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--border);border-radius:8px;padding:5px 9px;font-size:12.5px;white-space:nowrap;display:none;z-index:4}
+.legend{position:absolute;left:14px;bottom:12px;background:rgba(21,23,26,.94);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mute);display:none}
+.legend .ramp{height:8px;width:160px;border-radius:4px;margin:5px 0 3px;background:linear-gradient(90deg,#3a2a20,#ff7a2f)}
+.legend div{display:flex;justify-content:space-between}
+.count{position:absolute;right:14px;bottom:12px;background:rgba(21,23,26,.94);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12.5px;color:var(--steel)}
+.count b{color:var(--ink);font-size:15px}
 </style>
 <main>
- <div class="mapwrap">
+ <div class="mapwrap" id="mapwrap">
   <svg id="map" role="img" aria-label="World map of carbon black plants"></svg>
-  <div class="view"><b id="vCount"></b><span id="vLabel">plants on the map</span></div>
-  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⤢</button></div>
-  <div class="pop" id="pop" role="dialog" aria-label="Plant details"></div>
+  <div class="tools">
+    <div class="seg" id="regions" aria-label="Jump to region"></div>
+    <div class="seg"><span>Dots</span><button data-size="u" aria-pressed="true">Same size</button><button data-size="c" aria-pressed="false">By capacity</button></div>
+    <div class="seg"><span>Countries</span><button data-shade="0" aria-pressed="true">Plain</button><button data-shade="1" aria-pressed="false">Plant count</button></div>
+  </div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show whole world" style="font-size:15px">⤢</button></div>
+  <div class="legend" id="legend"><span>Plants per country</span><div class="ramp"></div><div><span>1</span><span id="lmax"></span></div></div>
+  <div class="count"><b id="vCount"></b> <span id="vLabel">plants shown</span></div>
+  <div class="tip" id="tip"></div>
+
+<style>
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--panel);border-left:1px solid var(--border);box-shadow:-20px 0 40px rgba(0,0,0,.4);overflow-y:auto;padding:18px 20px 24px;transform:translateX(105%);transition:transform .25s;z-index:5}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;cursor:pointer;color:var(--mute);font-size:16px}
+.kicker{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mute);padding-right:48px}
+.kicker i{width:10px;height:10px;border-radius:50%}
+.drawer h3{font-size:23px;line-height:1.15;margin:6px 0 2px;font-weight:600;padding-right:36px}
+.drawer .loc{color:var(--steel);margin:0 0 14px}
+.linkbtn{background:none;border:0;padding:0;color:var(--flame);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.specs div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.specs dt{font-size:12px;color:var(--mute)}.specs dd{margin:2px 0 0;font-size:15px;font-weight:500}
+.specs dd.na{color:#646d77;font-weight:400;font-size:13.5px}
+.dnote{font-size:13.5px;color:var(--steel);background:#1b1d21;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);text-decoration:none;color:var(--ink);font-size:13.5px;cursor:pointer}
+.acts .pri{background:var(--flame);border-color:var(--flame);color:#1f0c00;font-weight:600}
+.drawer h4{font-size:13px;color:var(--steel);font-weight:600;margin:0 0 8px}
+.mini{list-style:none;margin:0;padding:0}
+.mini li button{width:100%;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;font-size:13.5px}
+.mini li i{width:9px;height:9px;border-radius:50%}
+.mini em{font-style:normal;color:var(--mute);font-size:12.5px}
+</style>
+  <aside class="drawer" id="drawer" aria-live="polite"></aside>
  </div>
 
 <style>
-.panel{background:var(--panel);border-top:1px solid var(--border);padding:16px 22px;max-height:40vh;overflow-y:auto}
-.panel header{display:flex;align-items:center;gap:10px}
-.panel header i{width:13px;height:13px;border-radius:3px}
-.panel header h3{margin:0;font-size:19px;font-weight:600;flex:1}
-.panel header button{width:36px;height:36px;border:1px solid var(--line);background:none;border-radius:8px;cursor:pointer;color:var(--mute)}
-.panel .def{color:var(--steel);margin:8px 0 12px;max-width:110ch;font-size:14px}
-.panel h4{font-size:12.5px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.dock{background:var(--panel);border-top:1px solid var(--border);display:flex;flex-direction:column;max-height:42vh;min-height:0}
+.tabs{display:flex;gap:4px;padding:6px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.tabs button{border:0;background:none;padding:9px 14px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mute);font-size:14px;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--flame)}
+.tabs .hide{margin-left:auto}
+.pane{overflow-y:auto;padding:14px 22px 18px}
+.pane.closed{display:none}
+.rhead{display:flex;align-items:center;gap:10px}.rhead i{width:13px;height:13px;border-radius:3px}
+.rhead h3{margin:0;font-size:19px;font-weight:600}
+.def{color:var(--steel);margin:8px 0 12px;max-width:110ch;font-size:14px}
+.pane h4{font-size:12.5px;color:var(--mute);font-weight:500;margin:0 0 6px}
 .lim{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .lim span{font-size:12.5px;background:#2a1a10;color:#ffc7a6;border-radius:20px;padding:4px 11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 22px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 22px;font-size:13px}
 .grid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
 .grid em{font-style:normal;color:var(--mute);text-align:right}
-.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 28px;align-items:center;gap:10px;font-size:13px;padding:3px 0}
-.bar s{display:block;height:8px;border-radius:4px;text-decoration:none}
+.bars{display:grid;gap:2px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;align-items:center;gap:12px;font-size:13px;padding:6px;border-radius:8px;background:none;border:0;text-align:left;cursor:pointer;width:100%}
+.bar:hover{background:#1b1d21}
+.bar s{display:block;height:9px;border-radius:5px;background:var(--flame);text-decoration:none}
 .bar em{font-style:normal;color:var(--mute);text-align:right}
-#sources{display:none}
-#sources ol{margin:0;padding-left:18px;font-size:13px;color:var(--steel)}
-#sources li{margin-bottom:4px}
-@media(max-width:820px){.app{grid-template-columns:1fr;height:auto}main{height:auto}.mapwrap{height:clamp(280px,75vw,62vh)}aside{border-right:0;border-bottom:1px solid var(--line)}.panel{max-height:none}.view{top:10px;left:10px}.zoom{top:10px;right:10px}.zoom button{width:40px;height:40px}}
+.ltools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:var(--mute)}
+.ltools button{border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;min-height:40px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+th button{background:none;border:0;padding:4px 0;color:inherit;cursor:pointer;font:inherit}
+td{padding:8px;border-bottom:1px solid var(--line)}
+tbody tr{cursor:pointer}tbody tr:hover{background:#1b1d21}
+td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.pane ol{margin:0;padding-left:18px;font-size:13px;color:var(--steel)}.pane li{margin-bottom:4px}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr;height:auto}main{height:auto;display:block}
+ .mapwrap{height:clamp(340px,95vw,66vh)}.side{border-right:0;border-bottom:1px solid var(--line)}
+ .dock{max-height:none}.tools{right:62px;top:10px;left:10px}.zoom{top:10px;right:10px}
+ .seg span{display:none}.count{display:none}
+ .drawer{position:fixed;left:0;width:100%;top:auto;height:80vh;border-radius:16px 16px 0 0;transform:translateY(105%);border-left:0;border-top:1px solid var(--border)}
+ .bar{grid-template-columns:110px minmax(0,1fr) 92px}
+}
+@media(max-width:600px){table{font-size:12.5px}.hs{display:none}}
 </style>
-  <section class="panel" id="panel" aria-live="polite"></section>
+ <section class="dock">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="route" aria-selected="true">Route</button>
+    <button role="tab" data-tab="producers" aria-selected="false">Producers</button>
+    <button role="tab" data-tab="list" aria-selected="false">All plants</button>
+    <button role="tab" data-tab="sources" aria-selected="false">Sources</button>
+    <button class="hide" id="dockToggle" aria-expanded="true">Hide</button>
+  </div>
+  <div class="pane" id="pane"></div>
+ </section>
 </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script src="plants-data.js?v=20261223"></script>
+<script src="plants-data.js?v=20261223b"></script>
 <script>
 {
-const P = window.PLANTS, PW = window.PATHWAYS, byId = Object.fromEntries(PW.map(p => [p.id, p]));
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = window.PLANTS, PW = window.PATHWAYS, SP = window.SPECS, CO = window.COMPANIES;
+const byId = Object.fromEntries(PW.map(p => [p.id, p]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
 const parent = c => c.replace(/\s*\(.*\)$/, '').replace(/ India$/, '');
-P.forEach((p, i) => { p.id = i; p.grp = parent(p.c); });
+P.forEach((p, i) => {
+  p.id = i; p.grp = parent(p.c);
+  const s = SP[p.c + '|' + p.city] || {};
+  Object.assign(p, { cap: s.cap, lines: s.lines, since: s.since, iscc: !!s.iscc, pweb: s.web });
+  if (s.note) p.note = s.note;
+  p.capN = typeof p.cap === 'number' ? p.cap : parseFloat(p.cap);
+});
 const BIG = ['Cabot', 'Birla Carbon', 'Orion', 'Tokai Carbon', 'PCBL', 'Continental Carbon'];
 const GR = { r: 'Rubber', s: 'Specialty', c: 'Conductive' };
-const st = { paths: new Set(PW.map(p => p.id)), prods: new Set(), grades: new Set(), q: '', sel: 'furnace', pick: null };
-try { const s = JSON.parse(localStorage.getItem('cbmap') || 'null'); if (s) { st.paths = new Set(s.paths); st.sel = s.sel || 'furnace'; } } catch (e) {}
-const save = () => { try { localStorage.setItem('cbmap', JSON.stringify({ paths: [...st.paths], sel: st.sel })); } catch (e) {} };
-const $ = id => document.getElementById(id);
-const countries = new Set(P.map(p => p.co)), producers = new Set(P.map(p => p.grp));
-$('sPlants').textContent = P.length; $('sCountries').textContent = countries.size; $('sProducers').textContent = producers.size;
-$('subline').textContent = `${P.length} plants · ${countries.size} countries · ${PW.length} production routes`;
+const REG = [['World', null], ['Americas', [[-130, -40], [-30, 55]]], ['Europe', [[-12, 35], [45, 62]]], ['Africa & Mideast', [[-20, -36], [60, 38]]], ['Asia', [[65, -10], [145, 50]]], ['India', [[66, 7], [92, 32]]]];
+const st = { paths: new Set(PW.map(p => p.id)), prods: new Set(), grades: new Set(), q: '', sel: 'furnace', pick: null, co: null, size: 'u', shade: false, fcap: false, fiscc: false, tab: 'route', sort: ['c', 1] };
+try { const s = JSON.parse(localStorage.getItem('cbmap2') || 'null'); if (s) { st.size = s.size || 'u'; st.shade = !!s.shade; st.tab = s.tab || 'route'; } } catch (e) {}
+const save = () => { try { localStorage.setItem('cbmap2', JSON.stringify({ size: st.size, shade: st.shade, tab: st.tab })); } catch (e) {} };
+const fmt = d3.format(',');
 
+$('sPlants').textContent = P.length;
+$('sCountries').textContent = new Set(P.map(p => p.co)).size;
+$('sProducers').textContent = new Set(P.map(p => p.grp)).size;
 const prodOf = p => BIG.includes(p.grp) ? p.grp : 'Others';
 const visible = () => P.filter(p => st.paths.has(p.p)
   && (!st.prods.size || st.prods.has(prodOf(p)))
   && (!st.grades.size || [...p.g].some(g => st.grades.has(g)))
+  && (!st.fcap || !isNaN(p.capN)) && (!st.fiscc || p.iscc)
   && (!st.q || (p.c + ' ' + p.city + ' ' + p.co).toLowerCase().includes(st.q)));
 
 function sidebar() {
   $('paths').innerHTML = PW.map(w => {
-    const n = P.filter(p => p.p === w.id).length;
-    return `<button class="path${st.sel === w.id ? ' sel' : ''}" data-p="${w.id}" aria-pressed="${st.paths.has(w.id)}"><span class="dot" style="background:${w.color}"></span><span>${esc(w.name)}<small>${n} plant${n > 1 ? 's' : ''} · tap for details</small></span><span class="sw"></span></button>`;
+    const n = P.filter(p => p.p === w.id).length, on = st.paths.has(w.id);
+    return `<div class="path${st.sel === w.id ? ' sel' : ''}${on ? '' : ' off'}" data-p="${w.id}" role="button" tabindex="0"><span class="dot" style="background:${w.color}"></span><span>${esc(w.name)}<small>${n} plant${n > 1 ? 's' : ''} · tap for details</small></span><button class="sw" data-sw="${w.id}" aria-pressed="${on}" aria-label="Show ${esc(w.name)} plants"></button></div>`;
   }).join('');
   $('producers').innerHTML = [...BIG, 'Others'].map(b => `<button class="chip" data-b="${esc(b)}" aria-pressed="${st.prods.has(b)}">${esc(b)}</button>`).join('');
   $('grades').innerHTML = Object.entries(GR).map(([k, v]) => `<button class="chip" data-g="${k}" aria-pressed="${st.grades.has(k)}">${v}</button>`).join('');
+  $('regions').innerHTML = REG.map(([n], i) => `<button data-r="${i}" aria-pressed="false">${n}</button>`).join('');
+  document.querySelectorAll('[data-size]').forEach(b => b.setAttribute('aria-pressed', b.dataset.size === st.size));
+  document.querySelectorAll('[data-shade]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.shade === '1') === st.shade));
 }
 
-function panel() {
-  const w = byId[st.sel], mine = P.filter(p => p.p === w.id);
-  const cnt = {}; P.forEach(p => cnt[p.co] = (cnt[p.co] || 0) + 1);
-  const has = new Set(mine.map(p => p.co));
-  let lower;
-  if (w.id === 'furnace') {
-    const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10), mx = top[0][1];
-    lower = `<h4>Plants by country, all routes (top 10)</h4>` + top.map(([c, n]) => `<div class="bar"><span>${esc(c)}</span><s style="width:${n / mx * 100}%;background:${w.color}"></s><em>${n}</em></div>`).join('');
-  } else {
-    const miss = Object.entries(cnt).filter(([c]) => !has.has(c)).sort((a, b) => b[1] - a[1]).slice(0, 12);
-    lower = `<h4>Where it runs today</h4><div class="grid" style="margin-bottom:14px">${mine.map(p => `<div><span>${esc(p.city)}</span><em>${esc(p.c)}</em></div>`).join('')}</div>
-      <h4>Carbon black countries with no ${esc(w.short)} plant (top 12 by plant count)</h4><div class="grid">${miss.map(([c, n]) => `<div><span>${esc(c)}</span><em>${n} other plant${n > 1 ? 's' : ''}</em></div>`).join('')}</div>`;
-  }
-  $('panel').innerHTML = `<header><i style="background:${w.color}"></i><h3>${esc(w.name)}</h3><button id="pclose" aria-label="Hide panel">✕</button></header>
-    <p class="def">${esc(w.def)}</p><h4>Limiting factors</h4><div class="lim">${w.limits.map(l => `<span>${esc(l)}</span>`).join('')}</div>${lower}`;
-  $('panel').style.display = '';
-}
-
-function sources() {
-  $('panel').innerHTML = `<header><i style="background:var(--steel)"></i><h3>Sources</h3><button id="pclose" aria-label="Hide panel">✕</button></header>
-  <p class="def">Plant cities come from these filings, reports and press releases. Locations are plotted at city level, not at the plant gate.</p>
-  <ol>${window.SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>`;
-  $('panel').style.display = '';
-}
-
+// map
 const svg = d3.select('#map'), g = svg.append('g'), gl = g.append('g'), gp = g.append('g');
 let proj, path, k = 1, W = 0, H = 0;
-const zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', e => { k = e.transform.k; g.attr('transform', e.transform); size(); hidePop(); });
-svg.call(zoom);
-
+const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => { k = e.transform.k; g.attr('transform', e.transform); size(); $('tip').style.display = 'none'; });
+svg.call(zoom).on('dblclick.zoom', null);
+const capMax = d3.max(P, p => isNaN(p.capN) ? 0 : p.capN) || 1;
+const rad = d => {
+  const base = st.size === 'c' ? (isNaN(d.capN) ? 3.2 : 4.5 + 13 * Math.sqrt(d.capN / capMax)) : 5;
+  return (d.id === st.pick ? base + 2.5 : base) * Math.pow(k, .3) / k;
+};
 function size() {
-  gp.selectAll('circle').attr('r', d => (d.id === st.pick ? 7 : 5) / Math.sqrt(k) ).attr('stroke-width', 1 / Math.sqrt(k));
+  gp.selectAll('circle').attr('r', rad).attr('stroke-width', d => (d.id === st.pick ? 2 : 1) / k);
   gl.selectAll('path').attr('stroke-width', .5 / k);
 }
-
+const cname = n => n === 'United States of America' ? 'United States' : n;
 function draw() {
+  if (!proj) return;
   const v = visible();
-  $('sShow').textContent = v.length; $('vCount').textContent = v.length;
-  $('vLabel').textContent = v.length === P.length ? 'plants on the map' : `of ${P.length} plants match your filters`;
-  const has = new Set(v.map(p => p.co));
-  gl.selectAll('path').classed('has', d => has.has(d.properties.name === 'United States of America' ? 'United States' : d.properties.name === 'Czechia' ? 'Czechia' : d.properties.name));
-  gp.selectAll('circle').data(v, d => d.id).join('circle')
-    .attr('class', d => 'plant' + (d.id === st.pick ? ' on' : ''))
+  $('vCount').textContent = v.length;
+  $('vLabel').textContent = v.length === P.length ? 'plants shown' : `of ${P.length} plants match`;
+  const capSum = d3.sum(v, p => isNaN(p.capN) ? 0 : p.capN);
+  $('sCap').textContent = capSum ? fmt(Math.round(capSum)) : '–';
+  const cnt = d3.rollup(v, a => a.length, p => p.co), mx = d3.max(cnt.values()) || 1;
+  const col = d3.scaleSequential([0, mx], d3.interpolateRgb('#3a2a20', '#ff7a2f'));
+  gl.selectAll('path').attr('fill', d => st.shade && cnt.has(cname(d.properties.name)) ? col(cnt.get(cname(d.properties.name))) : null);
+  $('legend').style.display = st.shade ? 'block' : 'none'; $('lmax').textContent = mx;
+  const vs = [...v].sort((a, b) => (isNaN(b.capN) ? 0 : b.capN) - (isNaN(a.capN) ? 0 : a.capN));
+  gp.selectAll('circle').data(vs, d => d.id).join('circle')
+    .attr('class', d => 'plant' + (d.id === st.pick ? ' on' : '') + (st.co && d.grp !== st.co ? ' dim' : ''))
     .attr('cx', d => proj([d.lon, d.lat])[0]).attr('cy', d => proj([d.lon, d.lat])[1])
-    .attr('fill', d => byId[d.p].color).attr('tabindex', 0).attr('role', 'button')
-    .attr('aria-label', d => `${d.c}, ${d.city}, ${d.co}`)
-    .on('click', (e, d) => { e.stopPropagation(); showPop(d); })
-    .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPop(d); } });
-  size();
+    .attr('fill', d => byId[d.p].color).attr('fill-opacity', st.size === 'c' ? .85 : 1)
+    .attr('tabindex', 0).attr('role', 'button').attr('aria-label', d => `${d.c}, ${d.city}, ${d.co}`)
+    .on('click', (e, d) => { e.stopPropagation(); openPlant(d.id); })
+    .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlant(d.id); } })
+    .on('pointerenter', (e, d) => { const t = $('tip'); t.textContent = `${d.c} · ${d.city}${d.cap ? ' · ' + d.cap + ' kt/yr' : ''}`; t.style.display = 'block'; })
+    .on('pointermove', e => { const r = $('mapwrap').getBoundingClientRect(), t = $('tip'); t.style.left = Math.max(4, Math.min(e.clientX - r.left + 12, r.width - t.offsetWidth - 6)) + 'px'; t.style.top = (e.clientY - r.top - 34) + 'px'; })
+    .on('pointerleave', () => { $('tip').style.display = 'none'; });
+  size(); pane();
 }
-
-function showPop(d) {
-  st.pick = d.id; draw();
-  const w = byId[d.p], el = $('pop');
-  el.innerHTML = `<button class="x" aria-label="Close">✕</button><div class="k"><i style="background:${w.color}"></i>${esc(w.name)}</div>
-    <h3>${esc(d.c)}</h3><p>${esc(d.city)}, ${esc(d.co)}</p>
-    <div class="tags">${[...d.g].map(x => `<span>${GR[x]}</span>`).join('')}${d.cap ? `<span>${esc(d.cap)} kt/yr</span>` : ''}</div>
-    ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}
-    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.c.replace(/\(.*\)/, '') + ' carbon black ' + d.city + ' ' + d.co)}" target="_blank" rel="noopener">Find on Google Maps</a>`;
-  const t = d3.zoomTransform(svg.node()), [x, y] = proj([d.lon, d.lat]), sx = t.applyX(x), sy = t.applyY(y);
-  const mw = $('map').clientWidth, mh = $('map').clientHeight;
-  el.style.display = 'block';
-  el.style.left = Math.min(Math.max(8, sx + 14), mw - 268) + 'px';
-  el.style.top = Math.min(Math.max(8, sy - 30), mh - el.offsetHeight - 8) + 'px';
-  el.querySelector('.x').onclick = hidePop;
-}
-function hidePop() { if (st.pick === null) return; st.pick = null; $('pop').style.display = 'none'; gp.selectAll('circle').classed('on', false); size(); }
-
 function layout() {
   const r = $('map').getBoundingClientRect(); W = r.width; H = r.height;
+  if (!W || !H) return;
   proj = d3.geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'Sphere' });
-  path = d3.geoPath(proj);
-  gl.selectAll('path').attr('d', path);
-  zoom.translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]]);
+  path = d3.geoPath(proj); gl.selectAll('path').attr('d', path);
+  zoom.translateExtent([[-W * .2, -H * .2], [W * 1.2, H * 1.2]]).extent([[0, 0], [W, H]]);
   draw();
 }
+function flyBox([[x0, y0], [x1, y1]]) {
+  const a = proj([x0, y1]), b = proj([x1, y0]);
+  const s = Math.min(40, .9 / Math.max((b[0] - a[0]) / W, (b[1] - a[1]) / H));
+  svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(s).translate(-(a[0] + b[0]) / 2, -(a[1] + b[1]) / 2));
+}
+function flyTo(d) {
+  const [x, y] = proj([d.lon, d.lat]), sc = Math.max(k, 5);
+  const dx = innerWidth > 860 ? 190 : 0;
+  svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - dx, H / 2).scale(sc).translate(-x, -y));
+}
 
+// drawer
+const spec = (label, val) => `<div><dt>${label}</dt><dd${val == null || val === '' ? ' class="na">Not published' : '>' + esc(val)}</dd></div>`;
+const gmap = d => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.c.replace(/\(.*\)/, '') + ' carbon black ' + d.city + ' ' + d.co);
+const km = (a, b) => d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]) * 6371;
+function openPlant(id, fly) {
+  const d = P[id]; st.pick = id; st.co = null;
+  const w = byId[d.p], c = CO[d.grp] || {}, web = d.pweb || c.web;
+  const near = P.filter(p => p.id !== id).map(p => [p, km(d, p)]).sort((a, b) => a[1] - b[1]).slice(0, 5);
+  $('drawer').innerHTML = `<button class="x" aria-label="Close details">✕</button>
+    <div class="kicker"><i style="background:${w.color}"></i>${esc(w.name)}</div>
+    <h3>${esc(d.city)}</h3>
+    <p class="loc"><button class="linkbtn" data-co="${esc(d.grp)}">${esc(d.c)}</button> · ${esc(d.co)}</p>
+    <dl class="specs">${spec('Capacity, kt/yr', d.cap)}${spec('Production lines', d.lines)}${spec('Operating since', d.since)}${spec('Grades', [...d.g].map(x => GR[x]).join(', '))}${spec('ISCC PLUS', d.iscc ? 'Certified' : null)}${spec('Company HQ', c.hq)}</dl>
+    ${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ''}
+    <div class="acts">${web ? `<a class="pri" href="${esc(web)}" target="_blank" rel="noopener">${d.pweb ? 'Plant website' : 'Company website'}</a>` : ''}<a href="${gmap(d)}" target="_blank" rel="noopener">Google Maps</a><button data-copy="${id}">Copy link</button></div>
+    <h4>Nearest plants</h4><ul class="mini">${near.map(([p, dist]) => `<li><button data-pid="${p.id}"><i style="background:${byId[p.p].color}"></i><span>${esc(p.c)} · ${esc(p.city)}</span><em>${fmt(Math.round(dist))} km</em></button></li>`).join('')}</ul>`;
+  $('drawer').classList.add('open'); $('drawer').scrollTop = 0;
+  try { history.replaceState(null, '', '#p-' + id); } catch (e) {}
+  draw(); if (fly) flyTo(d);
+}
+function openCompany(name) {
+  const mine = P.filter(p => p.grp === name), c = CO[name] || {};
+  st.co = name; st.pick = null;
+  const caps = mine.filter(p => !isNaN(p.capN)), cs = new Set(mine.map(p => p.co)), routes = new Set(mine.map(p => byId[p.p].name));
+  $('drawer').innerHTML = `<button class="x" aria-label="Close details">✕</button>
+    <div class="kicker">Producer profile</div><h3>${esc(name)}</h3><p class="loc">${esc(c.hq || '')}</p>
+    <dl class="specs">${spec('Plants on map', mine.length)}${spec('Countries', cs.size)}${spec('Group capacity', c.cap)}${spec('Routes', [...routes].join(', '))}</dl>
+    ${caps.length ? `<p class="dnote">Published capacity for ${caps.length} of ${mine.length} plants: ${fmt(Math.round(d3.sum(caps, p => p.capN)))} kt/yr.</p>` : ''}
+    <div class="acts">${c.web ? `<a class="pri" href="${esc(c.web)}" target="_blank" rel="noopener">Company website</a>` : ''}<button data-fit="${esc(name)}">Zoom to all plants</button></div>
+    <h4>Plants</h4><ul class="mini">${mine.map(p => `<li><button data-pid="${p.id}"><i style="background:${byId[p.p].color}"></i><span>${esc(p.city)}, ${esc(p.co)}</span><em>${p.cap ? esc(p.cap) + ' kt' : ''}</em></button></li>`).join('')}</ul>`;
+  $('drawer').classList.add('open'); $('drawer').scrollTop = 0;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  draw();
+}
+function fitCompany(name) {
+  const mine = P.filter(p => p.grp === name), xs = mine.map(p => p.lon), ys = mine.map(p => p.lat), pad = 4;
+  flyBox([[Math.min(...xs) - pad, Math.min(...ys) - pad], [Math.max(...xs) + pad, Math.max(...ys) + pad]]);
+}
+function closeDrawer() { $('drawer').classList.remove('open'); st.pick = null; st.co = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} draw(); }
+
+// dock
+function pane() {
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === st.tab));
+  const el = $('pane'), v = visible();
+  if (st.tab === 'route') {
+    const w = byId[st.sel], mine = P.filter(p => p.p === w.id), cnt = d3.rollup(P, a => a.length, p => p.co), has = new Set(mine.map(p => p.co));
+    let lower;
+    if (w.id === 'furnace') {
+      const top = [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 10), mx = top[0][1];
+      lower = `<h4>Plants by country, all routes (top 10)</h4><div class="bars">${top.map(([c, n]) => `<div class="bar" style="cursor:default"><span>${esc(c)}</span><s style="width:${n / mx * 100}%"></s><em>${n} plants</em></div>`).join('')}</div>`;
+    } else {
+      const miss = [...cnt].filter(([c]) => !has.has(c)).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      lower = `<h4>Where it runs today</h4><div class="grid" style="margin-bottom:14px">${mine.map(p => `<div><button class="linkbtn" data-pid="${p.id}">${esc(p.city)}</button><em>${esc(p.c)}</em></div>`).join('')}</div>
+        <h4>Carbon black countries with no ${esc(w.short)} plant (top 12 by plant count)</h4><div class="grid">${miss.map(([c, n]) => `<div><span>${esc(c)}</span><em>${n} other plant${n > 1 ? 's' : ''}</em></div>`).join('')}</div>`;
+    }
+    el.innerHTML = `<div class="rhead"><i style="background:${w.color}"></i><h3>${esc(w.name)}</h3></div><p class="def">${esc(w.def)}</p><h4>Limiting factors</h4><div class="lim">${w.limits.map(l => `<span>${esc(l)}</span>`).join('')}</div>${lower}`;
+  } else if (st.tab === 'producers') {
+    const rows = d3.rollups(v, a => [a.length, new Set(a.map(p => p.co)).size], p => p.grp).sort((a, b) => b[1][0] - a[1][0]);
+    const mx = rows.length ? rows[0][1][0] : 1;
+    el.innerHTML = `<h4>Plants per producer${v.length < P.length ? ', with your filters' : ''}. Tap a producer for its profile.</h4><div class="bars">${rows.map(([n, [c, cs]]) => `<button class="bar" data-co="${esc(n)}"><span>${esc(n)}</span><s style="width:${c / mx * 100}%"></s><em>${c} plant${c > 1 ? 's' : ''} · ${cs} countr${cs > 1 ? 'ies' : 'y'}</em></button>`).join('')}</div>`;
+  } else if (st.tab === 'list') {
+    const [key, dir] = st.sort, val = { c: p => p.c, city: p => p.city, co: p => p.co, r: p => byId[p.p].name, cap: p => isNaN(p.capN) ? -1 : p.capN, since: p => p.since || 0 }[key];
+    const rows = [...v].sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+    const th = (k2, t, cls = '') => `<th class="${cls}"><button data-sort="${k2}">${t}${key === k2 ? (dir > 0 ? ' ↑' : ' ↓') : ''}</button></th>`;
+    el.innerHTML = `<div class="ltools"><span>${rows.length} plants. Tap a row to open it, or a heading to sort.</span><button id="csv">Copy as CSV</button></div>
+      <table><thead><tr>${th('c', 'Company')}${th('city', 'Plant')}${th('co', 'Country', 'hs')}${th('r', 'Route', 'hs')}${th('cap', 'kt/yr', 'n')}${th('since', 'Since', 'hs')}</tr></thead>
+      <tbody>${rows.map(p => `<tr data-pid="${p.id}"><td>${esc(p.c)}</td><td>${esc(p.city)}</td><td class="hs">${esc(p.co)}</td><td class="hs"><i style="background:${byId[p.p].color}"></i>${esc(byId[p.p].name)}</td><td class="n">${esc(p.cap ?? '')}</td><td class="hs">${esc(p.since ?? '')}</td></tr>`).join('')}</tbody></table>`;
+  } else {
+    el.innerHTML = `<h4>Plant cities and specs come from these filings, reports and press releases. Locations are plotted at city level, not at the plant gate.</h4><ol>${window.SOURCES.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ol>`;
+  }
+}
+const csv = () => {
+  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+  return ['Company,Plant,Country,Route,Capacity kt/yr,Lines,Since,ISCC PLUS,Latitude,Longitude', ...visible().map(p => [p.c, p.city, p.co, byId[p.p].name, p.cap, p.lines, p.since, p.iscc ? 'Yes' : '', p.lat, p.lon].map(q).join(','))].join('\n');
+};
+
+// events
+document.addEventListener('click', e => {
+  const t = e.target, at = s => t.closest(s);
+  let x;
+  if ((x = at('[data-sw]'))) { const id = x.dataset.sw; if (st.paths.has(id) && st.paths.size > 1) st.paths.delete(id); else st.paths.add(id); sidebar(); draw(); return; }
+  if ((x = at('[data-p]'))) { st.sel = x.dataset.p; st.paths.add(st.sel); st.tab = 'route'; openDock(); sidebar(); draw(); return; }
+  if ((x = at('[data-b]'))) { const v = x.dataset.b; st.prods.has(v) ? st.prods.delete(v) : st.prods.add(v); sidebar(); draw(); return; }
+  if ((x = at('[data-g]'))) { const v = x.dataset.g; st.grades.has(v) ? st.grades.delete(v) : st.grades.add(v); sidebar(); draw(); return; }
+  if ((x = at('[data-size]'))) { st.size = x.dataset.size; save(); sidebar(); draw(); return; }
+  if ((x = at('[data-shade]'))) { st.shade = x.dataset.shade === '1'; save(); sidebar(); draw(); return; }
+  if ((x = at('[data-r]'))) { const b = REG[+x.dataset.r][1]; b ? flyBox(b) : svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity); return; }
+  if ((x = at('[data-tab]'))) { e.preventDefault(); st.tab = x.dataset.tab; save(); openDock(); pane(); if (innerWidth <= 860) document.querySelector('.dock').scrollIntoView({ behavior: 'smooth' }); return; }
+  if ((x = at('[data-pid]'))) { openPlant(+x.dataset.pid, true); if (innerWidth <= 860) $('mapwrap').scrollIntoView({ behavior: 'smooth' }); return; }
+  if ((x = at('[data-co]'))) { openCompany(x.dataset.co); return; }
+  if ((x = at('[data-fit]'))) { fitCompany(x.dataset.fit); return; }
+  if ((x = at('[data-sort]'))) { const s = x.dataset.sort; st.sort = [s, st.sort[0] === s ? -st.sort[1] : (s === 'cap' || s === 'since' ? -1 : 1)]; pane(); return; }
+  if ((x = at('[data-copy]'))) { const u = location.href.split('#')[0] + '#p-' + x.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => x.textContent = 'Link copied', () => x.textContent = 'Copy blocked'); return; }
+  if (t.id === 'csv') { (navigator.clipboard ? navigator.clipboard.writeText(csv()) : Promise.reject()).then(() => t.textContent = 'Copied', () => t.textContent = 'Copy blocked'); return; }
+  if (at('.drawer .x')) { closeDrawer(); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('drawer').classList.contains('open')) closeDrawer();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.path')) { e.preventDefault(); e.target.click(); }
+});
+function openDock() { $('pane').classList.remove('closed'); $('dockToggle').textContent = 'Hide'; $('dockToggle').setAttribute('aria-expanded', 'true'); }
+$('dockToggle').onclick = () => { const c = $('pane').classList.toggle('closed'); $('dockToggle').textContent = c ? 'Show' : 'Hide'; $('dockToggle').setAttribute('aria-expanded', String(!c)); };
+$('q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); draw(); });
+$('fCap').addEventListener('change', e => { st.fcap = e.target.checked; draw(); });
+$('fIscc').addEventListener('change', e => { st.fiscc = e.target.checked; draw(); });
+$('reset').onclick = () => { st.paths = new Set(PW.map(p => p.id)); st.prods.clear(); st.grades.clear(); st.q = ''; st.fcap = st.fiscc = false; $('q').value = ''; $('fCap').checked = $('fIscc').checked = false; sidebar(); draw(); };
+svg.on('click', () => { if ($('drawer').classList.contains('open')) closeDrawer(); });
+$('zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
+$('zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
+$('zreset').onclick = () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+
+sidebar(); pane();
 fetch('countries-50m.json').then(r => r.json()).then(topo => {
   const land = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
   gl.selectAll('path').data(land).join('path').attr('class', 'country');
   layout();
   const ro = new ResizeObserver(layout); ro.observe($('map'));
+  const m = /^#p-(\d+)$/.exec(location.hash);
+  if (m && P[+m[1]]) setTimeout(() => openPlant(+m[1], true), 100);
+  addEventListener('hashchange', () => { const h = /^#p-(\d+)$/.exec(location.hash); if (h && P[+h[1]] && st.pick !== +h[1]) openPlant(+h[1], true); });
 });
-
-svg.on('click', hidePop);
-$('zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.8);
-$('zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.8);
-$('zreset').onclick = () => svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
-
-document.addEventListener('click', e => {
-  const p = e.target.closest('.path'), b = e.target.closest('[data-b]'), gr = e.target.closest('[data-g]');
-  if (p) {
-    const id = p.dataset.p;
-    if (e.target.closest('.sw')) { if (st.paths.has(id) && st.paths.size > 1) st.paths.delete(id); else st.paths.add(id); }
-    else { st.sel = id; st.paths.add(id); }
-    save(); sidebar(); panel(); draw();
-  }
-  if (b) { const v = b.dataset.b; st.prods.has(v) ? st.prods.delete(v) : st.prods.add(v); sidebar(); draw(); }
-  if (gr) { const v = gr.dataset.g; st.grades.has(v) ? st.grades.delete(v) : st.grades.add(v); sidebar(); draw(); }
-  if (e.target.id === 'pclose') $('panel').style.display = 'none';
-  if (e.target.id === 'srcLink') { e.preventDefault(); sources(); }
-});
-$('q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); draw(); });
-
-sidebar(); panel();
 }
 </script>
 </body>

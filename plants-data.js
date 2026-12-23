@@ -55,8 +55,8 @@ window.PLANTS = [
   { c:'Birla Carbon', city:'Gajano, Cantabria', co:'Spain', lat:43.45, lon:-3.75, p:'furnace', g:'r' },
   { c:'Birla Carbon', city:'Alexandria', co:'Egypt', lat:31.20, lon:29.92, p:'furnace', g:'r' },
   { c:'Birla Carbon', city:'Yeosu', co:'South Korea', lat:34.76, lon:127.66, p:'furnace', g:'r' },
-  { c:'Birla Carbon', city:'Angthong', co:'Thailand', lat:14.59, lon:100.45, p:'furnace', g:'r', cap:275 },
-  { c:'Birla Carbon', city:'Rayong', co:'Thailand', lat:12.68, lon:101.28, p:'furnace', g:'r', cap:120, note:'Opened November 2026' },
+  { c:'Birla Carbon', city:'Angthong', co:'Thailand', lat:14.59, lon:100.45, p:'furnace', g:'r' },
+  { c:'Birla Carbon', city:'Rayong', co:'Thailand', lat:12.68, lon:101.28, p:'furnace', g:'r', note:'Opened November 2026' },
   { c:'Birla Carbon', city:'Weifang', co:'China', lat:36.71, lon:119.16, p:'furnace', g:'r' },
   { c:'Birla Carbon', city:'Jining', co:'China', lat:35.41, lon:116.59, p:'furnace', g:'r' },
   { c:'Birla Carbon', city:'Patalganga, Maharashtra', co:'India', lat:18.91, lon:73.20, p:'furnace', g:'rs' },
@@ -80,7 +80,7 @@ window.PLANTS = [
   { c:'Orion', city:'Yeosu', co:'South Korea', lat:34.86, lon:127.72, p:'furnace', g:'rs' },
   { c:'Orion', city:'Bupyeong, Incheon', co:'South Korea', lat:37.49, lon:126.72, p:'furnace', g:'s' },
   { c:'Orion', city:'Qingdao', co:'China', lat:36.07, lon:120.38, p:'furnace', g:'rs' },
-  { c:'Orion', city:'Huaibei', co:'China', lat:33.95, lon:116.80, p:'furnace', g:'rs', cap:'65–70' },
+  { c:'Orion', city:'Huaibei', co:'China', lat:33.95, lon:116.80, p:'furnace', g:'rs' },
   // Tokai Carbon group
   { c:'Tokai Carbon', city:'Ishinomaki', co:'Japan', lat:38.43, lon:141.30, p:'furnace', g:'r' },
   { c:'Tokai Carbon', city:'Chita (Taketoyo)', co:'Japan', lat:34.85, lon:136.92, p:'furnace', g:'rs' },
@@ -96,10 +96,10 @@ window.PLANTS = [
   { c:'Continental Carbon', city:'Sunray, Texas', co:'United States', lat:36.02, lon:-101.82, p:'furnace', g:'r' },
   { c:'Continental Carbon India', city:'Near New Delhi', co:'India', lat:28.67, lon:77.45, p:'furnace', g:'r' },
   // PCBL
-  { c:'PCBL', city:'Durgapur, West Bengal', co:'India', lat:23.52, lon:87.31, p:'furnace', g:'r', cap:164 },
-  { c:'PCBL', city:'Palej, Gujarat', co:'India', lat:21.92, lon:73.07, p:'furnace', g:'rs', cap:142 },
-  { c:'PCBL', city:'Mundra, Gujarat', co:'India', lat:22.84, lon:69.72, p:'furnace', g:'rs', cap:205 },
-  { c:'PCBL', city:'Kochi, Kerala', co:'India', lat:10.05, lon:76.35, p:'furnace', g:'r', cap:93 },
+  { c:'PCBL', city:'Durgapur, West Bengal', co:'India', lat:23.52, lon:87.31, p:'furnace', g:'r' },
+  { c:'PCBL', city:'Palej, Gujarat', co:'India', lat:21.92, lon:73.07, p:'furnace', g:'rs' },
+  { c:'PCBL', city:'Mundra, Gujarat', co:'India', lat:22.84, lon:69.72, p:'furnace', g:'rs' },
+  { c:'PCBL', city:'Kochi, Kerala', co:'India', lat:10.05, lon:76.35, p:'furnace', g:'r' },
   { c:'PCBL', city:'Chennai, Tamil Nadu', co:'India', lat:13.18, lon:80.20, p:'furnace', g:'r' },
   // Other Indian producers
   { c:'Epsilon Carbon', city:'Vijayanagar, Ballari, Karnataka', co:'India', lat:15.18, lon:76.66, p:'furnace', g:'r' },
@@ -141,3 +141,70 @@ window.SOURCES = [
   ['Continental Carbon plants (US EPA settlement)', 'https://www.epa.gov/node/76441'],
   ['China capacity ranking (China Rubber Industry Association)', 'https://e.cria.org.cn/a/1778595397925625857']
 ];
+
+// Plant-level specs, only where a company or press source publishes them. Keyed "company|city".
+// cap = nameplate kt/yr, lines = production lines, since = start year, iscc = ISCC PLUS certified, web = plant-specific site
+window.SPECS = {
+  'Birla Carbon|Angthong': { cap: 275, note: "Birla Carbon's largest plant" },
+  'Birla Carbon|Rayong': { cap: 120, since: 2026 },
+  'Birla Carbon|Tiszaújváros': { cap: 130, note: 'Published 2022 capacity, before a further 40 kt expansion' },
+  'Birla Carbon|Alexandria': { since: 1994 },
+  'Orion|Huaibei': { cap: '65–70', since: 2023, note: "Orion's newest plant, specialty and high-end rubber grades" },
+  'Orion|Qingdao': { since: 1994, iscc: true },
+  'Orion|Gqeberha (Port Elizabeth)': { lines: 3, note: 'Two hard-black lines and one soft-black line. Only carbon black plant in Sub-Saharan Africa' },
+  'Orion|Kalscheuren, Cologne': { note: "World's longest-running carbon black plant, operating for over 125 years. Gas, lamp and furnace blacks" },
+  'Orion|Jasło': { iscc: true },
+  'Cabot|Tianjin (plant 2, ex-Tokai)': { since: 2006 },
+  'PCBL|Durgapur, West Bengal': { cap: 164, lines: 3 },
+  'PCBL|Kochi, Kerala': { cap: 93, lines: 2, note: 'Joined PCBL in 1996 through a merger' },
+  'PCBL|Palej, Gujarat': { cap: 142 },
+  'PCBL|Mundra, Gujarat': { cap: 205 },
+  'PCBL|Chennai, Tamil Nadu': { note: 'Greenfield plant run by PCBL (TN) Ltd' },
+  'Epsilon Carbon|Vijayanagar, Ballari, Karnataka': { cap: 215, since: 2021, note: 'Third-largest carbon black capacity in India' },
+  'Himadri Speciality Chemical|Mahistikry, Hooghly, West Bengal': { cap: 250, note: '130 kt of the total is specialty black, the largest specialty site in the world' },
+  'Tokai Carbon (Cancarb)|Medicine Hat, Alberta': { cap: 54, lines: 6, since: 1973, web: 'https://www.cancarb.com', note: "World's largest thermal black plant (Thermax brand)" },
+  'Monolith|Hallam, Nebraska': { cap: 14, since: 2020, note: 'Olive Creek 1, the first commercial-scale methane pyrolysis plant' },
+  'Pyrum Innovations|Dillingen, Saarland': { since: 2020, note: 'About 20,000 t of end-of-life tyres a year across three reactors' }
+};
+['Hickok (Ulysses), Kansas','North Bend, Louisiana','Hamilton, Ontario','Cubatão','Camaçari','Tiszaújváros','Trecate','Gajano, Cantabria','Alexandria','Yeosu','Angthong','Weifang','Jining','Patalganga, Maharashtra','Renukoot, Uttar Pradesh','Gummidipoondi, Tamil Nadu']
+  .forEach(c => { const k = 'Birla Carbon|' + c; window.SPECS[k] = Object.assign({ iscc: true }, window.SPECS[k]); });
+
+// Company profiles: headquarters, published group capacity and website.
+window.COMPANIES = {
+  'Cabot': { hq: 'Boston, USA', web: 'https://www.cabotcorp.com' },
+  'Birla Carbon': { hq: 'Mumbai, India and Marietta, USA', cap: 'Over 2,000 kt', web: 'https://www.birlacarbon.com' },
+  'Orion': { hq: 'Houston area, USA', web: 'https://www.orioncarbons.com' },
+  'Tokai Carbon': { hq: 'Tokyo, Japan', web: 'https://www.tokaicarbon.co.jp/en/' },
+  'Continental Carbon': { hq: 'Houston, USA', web: 'https://www.continentalcarbon.com' },
+  'PCBL': { hq: 'Kolkata, India', cap: '790 kt', web: 'https://www.pcblltd.com' },
+  'Epsilon Carbon': { hq: 'Mumbai, India', cap: '215 kt', web: 'https://www.epsiloncarbon.com' },
+  'Himadri Speciality Chemical': { hq: 'Kolkata, India', cap: '250 kt', web: 'https://www.himadri.com' },
+  'Ralson Goodluck Carbon': { hq: 'Ludhiana, India' },
+  'Jiangxi Black Cat': { hq: 'Jingdezhen, China' },
+  'Longxing Chemical': { hq: 'Hebei, China' },
+  'Jinneng Science & Technology': { hq: 'Shandong, China' },
+  'China Synthetic Rubber Corp.': { hq: 'Taipei, Taiwan' },
+  'Mitsubishi Chemical': { hq: 'Tokyo, Japan', web: 'https://www.m-chemical.co.jp/en/' },
+  'Asahi Carbon': { hq: 'Niigata, Japan', web: 'https://www.asahicarbon.co.jp' },
+  'Denka': { hq: 'Tokyo, Japan', web: 'https://www.denka.co.jp/eng/' },
+  'Omsk Carbon Group': { hq: 'Omsk, Russia', web: 'https://www.omskcarbongroup.com' },
+  'Yaroslavl Technical Carbon': { hq: 'Yaroslavl, Russia' },
+  'Imerys': { hq: 'Paris, France', web: 'https://www.imerys-graphite-and-carbon.com' },
+  'Monolith': { hq: 'Lincoln, Nebraska, USA', web: 'https://monolith-corp.com' },
+  'Pyrum Innovations': { hq: 'Dillingen, Germany', web: 'https://www.pyrum.net' },
+  'Enviro Systems': { hq: 'Gothenburg, Sweden', web: 'https://envirosystems.se' },
+  'Bolder Industries': { hq: 'Boulder, Colorado, USA', web: 'https://www.bolderindustries.com' },
+  'Contec': { hq: 'Szczecin, Poland' }
+};
+
+window.SOURCES.push(
+  ['Birla Carbon plant list (Aditya Birla Group)', 'https://www.adityabirla.com/businesses/companies/birla-carbon'],
+  ['Birla Carbon Tiszaújváros expansion (Plasteurope)', 'https://plasteurope.com/news/detail.asp?id=251174'],
+  ['Orion plant notes (Orion carbon black page)', 'https://orioncarbons.com/?p=1602'],
+  ['Orion second plant in China, Qingdao since 1994', 'https://www.businesswire.com/news/home/20210830005537/en/Orion-Engineered-Carbons-Initiates-Construction-of-Second-Plant-in-China'],
+  ['Epsilon Carbon capacity 215 kt (KNN India)', 'https://knnindia.co.in/news/newsdetails/sectors/manufacturing/epsilon-carbon-begins-indias-first-n134-carbon-black-production-at-vijayanagar'],
+  ['Himadri Mahistikry expansion (Indian Chemical News)', 'https://www.indianchemicalnews.com/chemical/lite/himadri-speciality-chemical-commissions-70000-mtpa-line-29466'],
+  ['Cancarb sixth unit, 54 kt (Canadian Plastics)', 'https://www.canplastics.com/canplastics/cancarb-completes-sixth-unit-expansion-at-alberta-facility/1003455484/'],
+  ['Monolith Olive Creek 1 (ICIS)', 'https://icis.com/explore/resources/news/2022/01/05/10722011/insight-us-monolith-to-expand-world-s-largest-methane-pyrolysis-plant'],
+  ['Pyrum Dillingen capacity (Tyrepress)', 'https://tyrepress.com/2021/11/pyrum-to-supply-continental-from-expanded-pyrolysis-plant']
+);
