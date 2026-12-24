@@ -231,6 +231,18 @@ body>section.hero,body>section.story{background:transparent}
 .pg3d:hover .pg-face,.pg3d:focus-visible .pg-face{transform:translateY(-2px)}
 .pg3d:hover .pg-edge{box-shadow:0 18px 30px rgba(0,0,0,.55),0 8px 26px rgba(255,122,47,.55)}
 .pg3d:active .pg-face{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 2px 6px rgba(120,40,0,.3)}
+/* all orange buttons on this page: raised 3D keys */
+.btn.primary{position:relative;overflow:hidden;border:0;font-weight:600;color:#1f0c00;
+  background:linear-gradient(180deg,#ffc39b 0%,#ff8a45 38%,#ff7a2f 60%,#e8611b 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(120,40,0,.28),inset 0 0 0 1px rgba(255,190,140,.55),0 5px 0 #a8440f,0 12px 22px rgba(0,0,0,.5),0 6px 18px rgba(255,122,47,.32);
+  transform:perspective(520px) translateY(0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .14s ease-out,box-shadow .14s ease-out;margin-bottom:5px}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:pgShine 4.2s ease-in-out 1.6s infinite;pointer-events:none}
+.btn.primary:hover,.btn.primary:focus-visible{background:linear-gradient(180deg,#ffcfae 0%,#ff9455 38%,#ff8037 60%,#ec671f 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(120,40,0,.28),inset 0 0 0 1px rgba(255,190,140,.6),0 7px 0 #a8440f,0 16px 28px rgba(0,0,0,.5),0 8px 26px rgba(255,122,47,.5);
+  transform:perspective(520px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.btn.primary:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 2px 6px rgba(120,40,0,.3),0 1px 0 #a8440f,0 4px 10px rgba(0,0,0,.45);transform:perspective(520px) translateY(4px)}
+.hdr .btn.primary{min-height:44px}
+@media (prefers-reduced-motion:reduce){.btn.primary{transition:none}.btn.primary::after{animation:none}}
 @keyframes pgShine{0%,55%{left:-60%}85%,100%{left:130%}}
 @keyframes pgPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.pg3d,.pg-face{transition:none}.pg3d::before,.pg-face::after{animation:none}}
@@ -319,9 +331,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cBtn=$('cBtn'),cPop=$('cPop');
 cBtn.addEventListener('click',e=>{e.stopPropagation();const o=cPop.hidden;cPop.hidden=!o;cBtn.setAttribute('aria-expanded',o);if(o)cPop.querySelector('a').focus()});
 document.addEventListener('click',e=>{if(!cPop.hidden&&!e.target.closest('.cwrap')){cPop.hidden=true;cBtn.setAttribute('aria-expanded','false')}});
-{const b=document.getElementById('pg3d');if(b&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches){
- b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*18).toFixed(1)+'deg');b.style.setProperty('--rx',(-y*22).toFixed(1)+'deg')});
- b.addEventListener('pointerleave',()=>{b.style.setProperty('--ry','0deg');b.style.setProperty('--rx','0deg')})}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover: hover)').matches)document.querySelectorAll('#pg3d,.btn.primary').forEach(b=>{
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*16).toFixed(1)+'deg');b.style.setProperty('--rx',(-y*20).toFixed(1)+'deg')});
+ b.addEventListener('pointerleave',()=>{b.style.setProperty('--ry','0deg');b.style.setProperty('--rx','0deg')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cPop.hidden){cPop.hidden=true;cBtn.setAttribute('aria-expanded','false');cBtn.focus()}});
 const mb=$('menuBtn');mb.addEventListener('click',()=>{const o=$('nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 $('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');mb.setAttribute('aria-expanded',false)}});
