@@ -52,6 +52,9 @@
 .agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .about p.big{font-size:17.5px;color:var(--ink2);max-width:58ch}
 .abtns{margin-top:26px}
+.alist{list-style:none;margin:4px 0 22px;padding:0}
+.alist li{position:relative;padding:7px 0 7px 22px;color:var(--ink2);font-size:16.5px;border-bottom:1px solid var(--line)}
+.alist li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--flame)}
 .agg{margin:0;position:relative;aspect-ratio:1/1;max-height:620px;border-radius:20px;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(circle at 50% 45%,#1d1410 0%,#121316 55%,#0e0f11 100%)}
 .agg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 .agg canvas:active{cursor:grabbing}
@@ -68,9 +71,17 @@
     <div class="ahead reveal"><h2>About Me</h2><i></i></div>
     <div class="agrid">
       <div class="reveal">
-        <p class="big">I'm a chemical engineer with 7+ years in carbon black manufacturing. I currently lead plant operations at PCBL Chemical in Kochi, focused on production, process optimisation, cost per tonne and a strong safety culture.</p>
-        <p class="big">My path has taken me through four plants in four states: process engineering in Punjab, commissioning a brand-new plant in Karnataka, control-room operation in Gujarat and plant leadership in Kerala.</p>
-        <p class="big">Along the way I've learned that carbon black is won or lost in small decisions, shift after shift, and that the best answers usually come from the people who run the plant every day.</p>
+        <p class="big">I believe great manufacturing is built on three things: strong process fundamentals, disciplined execution, and people who take ownership.</p>
+        <p class="big">I'm a chemical engineer with over seven years in carbon black, and I've learned the industry from the ground up. I've commissioned a new plant, run the process from the control room, and now lead plant operations at PCBL Chemical in Kochi.</p>
+        <p class="big">Carbon black is a tough school. High-temperature reactors, combustion and quench control, heat recovery, gas–solid separation, drying and handling a fine powder, all running continuously around the clock. The same fundamentals run refineries, petrochemicals, specialty chemicals and fertilisers. So does what I've learned to do well:</p>
+        <ul class="alist">
+          <li>keep a continuous process stable, safe and on specification</li>
+          <li>find and fix the losses in yield, energy and cost per tonne</li>
+          <li>bring a plant from erection to commissioning and steady production</li>
+          <li>control the process through the DCS and the people who run it</li>
+          <li>build a safety culture people believe in, not just follow</li>
+        </ul>
+        <p class="big">A chemical plant is a chemical plant: heat, flow, pressure, people and safety. I know how to bring all five under control.</p>
         <div class="btns abtns"><a class="btn primary" href="guide.html">Try ProductionGPT</a><a class="btn" href="plants.html">Explore Carbon Black Plants</a></div>
       </div>
       <figure class="agg reveal d1" id="agg" aria-label="Live 3D model of a carbon black aggregate">
